@@ -1,0 +1,187 @@
+[
+  [
+    "email",
+    "rui@example.com",
+    null
+  ],
+  [
+    "email",
+    "sem-arroba",
+    "Email inválido."
+  ],
+  [
+    "email",
+    "",
+    "Obrigatório."
+  ],
+  [
+    "password",
+    "",
+    "Obrigatório."
+  ],
+  [
+    "password",
+    "x",
+    null
+  ],
+  [
+    "query",
+    "   ",
+    "Obrigatório."
+  ],
+  [
+    "query",
+    "Austen",
+    null
+  ],
+  [
+    "query",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "No máximo 200 caracteres."
+  ],
+  [
+    "language",
+    "portuguese",
+    null
+  ],
+  [
+    "language",
+    "port<script>",
+    "Valor inválido."
+  ],
+  [
+    "language",
+    "",
+    null
+  ],
+  [
+    "extension",
+    "epub",
+    null
+  ],
+  [
+    "extension",
+    "exe",
+    "Valor inválido."
+  ],
+  [
+    "yearFrom",
+    "1999",
+    null
+  ],
+  [
+    "yearFrom",
+    "19.5",
+    "Tem de ser um número inteiro."
+  ],
+  [
+    "yearFrom",
+    "999",
+    "Entre 1000 e 2100."
+  ],
+  [
+    "yearTo",
+    "",
+    null
+  ],
+  [
+    "page",
+    "0",
+    "Entre 1 e 100."
+  ],
+  [
+    "page",
+    "abc",
+    "Tem de ser um número inteiro."
+  ],
+  [
+    "bookId",
+    "30152455",
+    null
+  ],
+  [
+    "bookId",
+    "0",
+    "Entre 1 e 9999999999."
+  ],
+  [
+    "bookId",
+    "",
+    "Obrigatório."
+  ],
+  [
+    "bookHash",
+    "9dba79",
+    null
+  ],
+  [
+    "bookHash",
+    "../etc",
+    "Valor inválido."
+  ],
+  [
+    "bookHash",
+    "",
+    "Obrigatório."
+  ],
+  [
+    "koboKey",
+    "AC2D",
+    null
+  ],
+  [
+    "koboKey",
+    "AB1C",
+    "Código inválido: 4 caracteres, sem 0, 1, B, I, O nem Q."
+  ],
+  [
+    "koboKey",
+    "ABO",
+    "No mínimo 4 caracteres."
+  ],
+  [
+    "koboKey",
+    "",
+    "Obrigatório."
+  ],
+  [
+    "koboKey",
+    "ABCDE",
+    "No máximo 4 caracteres."
+  ],
+  [
+    "geminiKey",
+    "test-gemini-key-0000000000000000",
+    null
+  ],
+  [
+    "geminiKey",
+    "curta",
+    "No mínimo 20 caracteres."
+  ],
+  [
+    "geminiKey",
+    "chave com espaços 1234567890ab",
+    "Chave inválida: só letras, números, ponto, - e _."
+  ],
+  [
+    "geminiKey",
+    "",
+    "Obrigatório."
+  ],
+  [
+    "geminiKey",
+    "AQ.Ab8RN6Kx1y2z3W4v5U6t7S8r9Q0pOnM",
+    null
+  ],
+  [
+    "author",
+    "José Saramago",
+    null
+  ],
+  [
+    "author",
+    "",
+    null
+  ]
+]

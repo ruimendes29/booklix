@@ -1,0 +1,1002 @@
+[
+  {
+    "id": 128370132,
+    "isbn": "B0H5KH3GDX",
+    "url": "/book/5Xg9QZRDPb/claude-ai-bible-the-complete-guide-to-mastering-claude-claude-code-claude-cowork-mcp-ai-agents.html",
+    "title": "Claude AI Bible: The Complete Guide to Mastering Claude, Claude Code, Claude Cowork, MCP, AI Agents, Automation &amp; Advanced Prompting",
+    "author": "Stephen Clear",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/1bd21147c461df95c3014df970c1c38ce75e024055718ce00a167eadb979a373.jpg",
+    "coverData": " data-id=\"128370132\" data-title=\"Claude AI Bible: The Complete Guide to Mastering Claude, Claude Code, Claude Cowork, MCP, AI Agents, Automation &amp; Advanced Prompting\" data-author=\"Stephen Clear\"",
+    "hash": "1cc817"
+  },
+  {
+    "id": 127905649,
+    "isbn": "9781800812963",
+    "url": "/book/jPdpDm8aP5/the-end-of-everything.html",
+    "title": "The End of Everything",
+    "author": "M. John Harrison",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/22186e138b1cc3f1ca2f4324a61cd1e87a3ca403aba15a0d3d11160203dc9c02.jpg",
+    "coverData": " data-id=\"127905649\" data-title=\"The End of Everything\" data-author=\"M. John Harrison\"",
+    "hash": "35bac8"
+  },
+  {
+    "id": 116456490,
+    "isbn": "9780702340574",
+    "url": "/book/EXM2BL6bAN/sunrise-on-the-reaping.html",
+    "title": "Sunrise On The Reaping",
+    "author": "Suzanne Collins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/a116c4ba1c2ca30a8c95ae7da118b37173e1e2170fe91ef0b5427caa95effa12.jpg",
+    "coverData": " data-id=\"116456490\" data-title=\"Sunrise On The Reaping\" data-author=\"Suzanne Collins\"",
+    "hash": "a1b2b6"
+  },
+  {
+    "id": 30152455,
+    "isbn": "",
+    "url": "/book/arG6KLZ4PD/atomic-habits.html",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/9814e4e82e5ee7427c7ff373f3e3fb1d687bd93f2cf9c80655970c620eb85761.jpg",
+    "coverData": " data-id=\"30152455\" data-title=\"Atomic Habits\" data-author=\"James Clear\"",
+    "hash": "9dba79"
+  },
+  {
+    "id": 17576434,
+    "isbn": "9780593355275",
+    "url": "/book/6Xa9vjL7XO/project-hail-mary.html",
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/8e90d6919c71e54e575c438a254e3857230b304f925cb53e09a984c2cf962737.jpg",
+    "coverData": " data-id=\"17576434\" data-title=\"Project Hail Mary\" data-author=\"Andy Weir\"",
+    "hash": "adfbf8"
+  },
+  {
+    "id": 128275481,
+    "isbn": "",
+    "url": "/book/nr1B8b4bXJ/yesteryear.html",
+    "title": "Yesteryear",
+    "author": "Caro Claire Burke",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/4db4d901d2ab2d68801089ec73ce55b7f5b06a04479865a262c5ee5d64dcd211.jpg",
+    "coverData": " data-id=\"128275481\" data-title=\"Yesteryear\" data-author=\"Caro Claire Burke\"",
+    "hash": "fcfe6a"
+  },
+  {
+    "id": 116456599,
+    "isbn": "B0CWN8592T",
+    "url": "/book/arGp4Y6yXD/sunrise-on-the-reaping-a-hunger-games-novel-the-hunger-games.html",
+    "title": "Sunrise on the Reaping (A Hunger Games Novel) (The Hunger Games)",
+    "author": "Suzanne Collins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/f554dcb980c5435c2a0a55feb0fa652528dcba4d5e757097823ad3676361ff5b.jpg",
+    "coverData": " data-id=\"116456599\" data-title=\"Sunrise on the Reaping (A Hunger Games Novel) (The Hunger Games)\" data-author=\"Suzanne Collins\"",
+    "hash": "da9fbd"
+  },
+  {
+    "id": 129061887,
+    "isbn": "9798987832448",
+    "url": "/book/WAqEzmRqAE/the-washwoman-at-the-rivers-end.html",
+    "title": "The Washwoman at the River's End",
+    "author": "Shade, Megan",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/07b57276a1211dbf869e202f3b553fb115300b62ca91e8b719015214a663eaf9.jpg",
+    "coverData": " data-id=\"129061887\" data-title=\"The Washwoman at the River&apos;s End\" data-author=\"Shade, Megan\"",
+    "hash": "38aec9"
+  },
+  {
+    "id": 30581176,
+    "isbn": "9780593820247",
+    "url": "/book/5Xg15D6nPb/dungeon-crawler-carl-most-grammatically-correct-version.html",
+    "title": "Dungeon Crawler Carl (Most grammatically correct version)",
+    "author": "Matt Dinniman",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/8bac0531b8047e302ead8b0a56ae39bc3123aa000ce3b9ce19c7e857e1617d95.jpg",
+    "coverData": " data-id=\"30581176\" data-title=\"Dungeon Crawler Carl (Most grammatically correct version)\" data-author=\"Matt Dinniman\"",
+    "hash": "d488f7"
+  },
+  {
+    "id": 129365093,
+    "isbn": "9781037200083",
+    "url": "/book/jPdpmvEwP5/a-court-of-splintered-harmony.html",
+    "title": "A Court of Splintered Harmony",
+    "author": "Maas, Sarah J.",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/2c6796d9d2c740aa75b8599665e469708cc911a3b99edf086cbafa4892d72bba.jpg",
+    "coverData": " data-id=\"129365093\" data-title=\"A Court of Splintered Harmony\" data-author=\"Maas, Sarah J.\"",
+    "hash": "fe1d2b"
+  },
+  {
+    "id": 11686419,
+    "isbn": "9781619634442",
+    "url": "/book/KrWv50OaPl/a-court-of-thorns-and-roses.html",
+    "title": "A Court of Thorns and Roses",
+    "author": "Sarah J. Maas ",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/41e1ca25da09e55794c8411cacccc9906ee13eb49e713689fa2f022707a88635.jpg",
+    "coverData": " data-id=\"11686419\" data-title=\"A Court of Thorns and Roses\" data-author=\"Sarah J. Maas \"",
+    "hash": "9f6fb7"
+  },
+  {
+    "id": 4202313,
+    "isbn": "9780545387200",
+    "url": "/book/9rEExY7xrl/the-hunger-games-trilogy.html",
+    "title": "The Hunger Games Trilogy",
+    "author": "Suzanne Collins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/b21829344c35854820f3b9b4c36f892cb24a75727ecfa8a4a258854a78b3720a.jpg",
+    "coverData": " data-id=\"4202313\" data-title=\"The Hunger Games Trilogy\" data-author=\"Suzanne Collins\"",
+    "hash": "8b4010"
+  },
+  {
+    "id": 11117934,
+    "isbn": "",
+    "url": "/book/6Xa532LjXO/the-ballad-of-songbirds-and-snakes.html",
+    "title": "The Ballad of Songbirds and Snakes",
+    "author": "Suzanne Collins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/44791e89592884578310baf106da5509cf80f49eab08d3ed592fb0e7300cc7e9.jpg",
+    "coverData": " data-id=\"11117934\" data-title=\"The Ballad of Songbirds and Snakes\" data-author=\"Suzanne Collins\"",
+    "hash": "94055c"
+  },
+  {
+    "id": 126159433,
+    "isbn": "9781836431480",
+    "url": "/book/orQwmgQnAG/fruit-fly.html",
+    "title": "Fruit Fly",
+    "author": "Josh Silver",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/ebdd14d7aff410a06e5100f02c48cebed04d1ae00bfb48cb492d86e83c9e8f67.jpg",
+    "coverData": " data-id=\"126159433\" data-title=\"Fruit Fly\" data-author=\"Josh Silver\"",
+    "hash": "b2b424"
+  },
+  {
+    "id": 129282650,
+    "isbn": "9781464299452",
+    "url": "/book/KA2zjK6BAw/the-witch.html",
+    "title": "The Witch",
+    "author": "Freida McFadden",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/00fb6d860b84f47ce201a6e5e61bbe9c11df5a661f6f1d5d2f90edccad6ff287.jpg",
+    "coverData": " data-id=\"129282650\" data-title=\"The Witch\" data-author=\"Freida McFadden\"",
+    "hash": "fdfc84"
+  },
+  {
+    "id": 17052070,
+    "isbn": "9780345539786",
+    "url": "/book/LAn2J1ynAb/red-rising.html",
+    "title": "Red Rising",
+    "author": "Pierce Brown",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/0c056b267f2009663d18a9b5067f73cdb870d6c42420a25e74fe003f51efe37e.jpg",
+    "coverData": " data-id=\"17052070\" data-title=\"Red Rising\" data-author=\"Pierce Brown\"",
+    "hash": "0e6545"
+  },
+  {
+    "id": 129301027,
+    "isbn": "9791257741433",
+    "url": "/book/yrKm1Y33A9/influencing-the-masses-latest-edition-the-psychology-of-persuasion-powerful-techniques-for-shapi.html",
+    "title": "INFLUENCING THE MASSES (Latest Edition): The Psychology of Persuasion: Powerful Techniques for Shaping Public Opinion, Controlling Narratives, and Understanding the Power of Mass Influence",
+    "author": "Klaus Brenner",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/5750be75ae065fbf0049f76014e8ac8d6724deb1d3c2662922247bcacc85f466.jpg",
+    "coverData": " data-id=\"129301027\" data-title=\"INFLUENCING THE MASSES (Latest Edition): The Psychology of Persuasion: Powerful Techniques for Shaping Public Opinion, Controlling Narratives, and Understanding the Power of Mass Influence\" data-author=\"Klaus Brenner\"",
+    "hash": "e8eccd"
+  },
+  {
+    "id": 117313875,
+    "isbn": "9780593798447",
+    "url": "/book/GPbKz1R9re/the-correspondent.html",
+    "title": "The Correspondent",
+    "author": "Virginia Evans",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/8d3b79b0b6dda723625f7493e03dabc9fe3c0a5239e182e31785951e50af2135.jpg",
+    "coverData": " data-id=\"117313875\" data-title=\"The Correspondent\" data-author=\"Virginia Evans\"",
+    "hash": "9b2541"
+  },
+  {
+    "id": 129257917,
+    "isbn": "9798182991919",
+    "url": "/book/pXBp1qmnPa/threshing-day.html",
+    "title": "Threshing Day",
+    "author": "Rebecca Yarros",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/5cdbc11c5e3d53f974612328b876eac791a1771a3e256172ccbf5542c8163e6b.jpg",
+    "coverData": " data-id=\"129257917\" data-title=\"Threshing Day\" data-author=\"Rebecca Yarros\"",
+    "hash": "758f71"
+  },
+  {
+    "id": 129157852,
+    "isbn": "9781668092484",
+    "url": "/book/4X7xmGvZAp/protocols-an-operating-manual-for-the-human-body.html",
+    "title": "Protocols: An Operating Manual for the Human Body",
+    "author": "Huberman Ph.D., Andrew D.",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/65bcf38ae4a3e865018b4ef42671ae535b38f2f7dca1efd9a2af8c7957fbf18c.jpg",
+    "coverData": " data-id=\"129157852\" data-title=\"Protocols: An Operating Manual for the Human Body\" data-author=\"Huberman Ph.D., Andrew D.\"",
+    "hash": "c8219d"
+  },
+  {
+    "id": 129281655,
+    "isbn": "9780008801779",
+    "url": "/book/arGd1kpvXD/bad-words.html",
+    "title": "Bad Words",
+    "author": "Rioghnach Robinson",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/0053389635af830699019e2738158e1842d92322e20b7621e931d642a5820fdf.jpg",
+    "coverData": " data-id=\"129281655\" data-title=\"Bad Words\" data-author=\"Rioghnach Robinson\"",
+    "hash": "eb8420"
+  },
+  {
+    "id": 4965135,
+    "isbn": "9781538724736",
+    "url": "/book/GP64p2LeXL/verity.html",
+    "title": "Verity",
+    "author": "Colleen Hoover",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/93ab0b23ec9094df8ad107c2f3affd66a68c8ffad7222fe0fc7c0109154c220c.jpg",
+    "coverData": " data-id=\"4965135\" data-title=\"Verity\" data-author=\"Colleen Hoover\"",
+    "hash": "4f8aae"
+  },
+  {
+    "id": 129249022,
+    "isbn": "9781538752043",
+    "url": "/book/pXeY36mYXo/american-hagwon.html",
+    "title": "American Hagwon",
+    "author": "Min Jin Lee",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/b6bc7e07ddf943f71cc892bc816d9226f46370d234586162025dff997419931d.jpg",
+    "coverData": " data-id=\"129249022\" data-title=\"American Hagwon\" data-author=\"Min Jin Lee\"",
+    "hash": "7431b5"
+  },
+  {
+    "id": 11096934,
+    "isbn": "9780140049978",
+    "url": "/book/6Xa53Ex5XO/east-of-eden.html",
+    "title": "East Of Eden",
+    "author": "John Steinbeck",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/1622c6ae258beb94b4909494f78f0a3975ce714b7afdfd61bbf1d22ebaee31d2.jpg",
+    "coverData": " data-id=\"11096934\" data-title=\"East Of Eden\" data-author=\"John Steinbeck\"",
+    "hash": "84b305"
+  },
+  {
+    "id": 103073205,
+    "isbn": "9781401971373",
+    "url": "/book/jPd4m2L7P5/the-let-them-theory.html",
+    "title": "The Let Them Theory",
+    "author": "Mel Robbins, Sawyer Robbins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/ef561073905d1aab970aa11b523086de4907f59fba103feaa9eda84239a880e2.jpg",
+    "coverData": " data-id=\"103073205\" data-title=\"The Let Them Theory\" data-author=\"Mel Robbins, Sawyer Robbins\"",
+    "hash": "9f8362"
+  },
+  {
+    "id": 126616269,
+    "isbn": "9781954118812",
+    "url": "/book/0P08VowKPK/the-calamity-club.html",
+    "title": "The Calamity Club",
+    "author": "Kathryn Stockett",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/477dbaa72d6c84f613de59097914e22a29d0c334e30eba039edc2315636993ee.jpg",
+    "coverData": " data-id=\"126616269\" data-title=\"The Calamity Club\" data-author=\"Kathryn Stockett\"",
+    "hash": "3ad0c6"
+  },
+  {
+    "id": 17524597,
+    "isbn": "9780698184541",
+    "url": "/book/wrmL78VbPv/the-laws-of-human-nature.html",
+    "title": "The Laws of Human Nature",
+    "author": "Robert Greene",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/713188b07171e580e9cdace3c5d23fb7ee0c014776a037b9070685e6c482b4f4.jpg",
+    "coverData": " data-id=\"17524597\" data-title=\"The Laws of Human Nature\" data-author=\"Robert Greene\"",
+    "hash": "d7b1cc"
+  },
+  {
+    "id": 5040527,
+    "isbn": "9780571334667",
+    "url": "/book/yrKdVypzX9/normal-people.html",
+    "title": "Normal People",
+    "author": "Sally Rooney",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/27076e6a45b5c18a5e776bc08dc8fccf4d0d84d9d21c23d3e647666e5cc498f3.jpg",
+    "coverData": " data-id=\"5040527\" data-title=\"Normal People\" data-author=\"Sally Rooney\"",
+    "hash": "0f7445"
+  },
+  {
+    "id": 3995426,
+    "isbn": "9780983748427",
+    "url": "/book/LAnVny9GAb/a-short-stay-in-hell.html",
+    "title": "A Short Stay in Hell",
+    "author": "Steven L. Peck",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/d56a43b0ba414c6dd5d30107913818d965951363b43232395e9934cf8f3774d9.jpg",
+    "coverData": " data-id=\"3995426\" data-title=\"A Short Stay in Hell\" data-author=\"Steven L. Peck\"",
+    "hash": "f694dc"
+  },
+  {
+    "id": 116914383,
+    "isbn": "",
+    "url": "/book/VrwBDYz5P1/the-mountain-is-you-transforming-selfsabotage-into-selfmastery.html",
+    "title": "The Mountain Is You: Transforming Self-Sabotage Into Self-Mastery",
+    "author": "Brianna Wiest",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/1c7f479f063d2cf720babdca2c3e89890ec3be9acfb186639bf2c9834b40a397.png",
+    "coverData": " data-id=\"116914383\" data-title=\"The Mountain Is You: Transforming Self-Sabotage Into Self-Mastery\" data-author=\"Brianna Wiest\"",
+    "hash": "d12a4c"
+  },
+  {
+    "id": 17147828,
+    "isbn": "",
+    "url": "/book/lXk6aygOra/catching-fire-hunger-games-book-2.html",
+    "title": "Catching Fire: (Hunger Games Book 2)",
+    "author": "Suzanne Collins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/fd7e89042f3050b13e639b0b624f0ccfa23525b00e691286d1d617421491a470.jpg",
+    "coverData": " data-id=\"17147828\" data-title=\"Catching Fire: (Hunger Games Book 2)\" data-author=\"Suzanne Collins\"",
+    "hash": "189b1e"
+  },
+  {
+    "id": 1670112,
+    "isbn": "9781568955575",
+    "url": "/book/WqA4nvmkrw/tuesdays-with-morrie.html",
+    "title": "Tuesdays With Morrie",
+    "author": "Albom Mitch",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/0f8e5021c72e8bc2f4d9627f4de0949a4566e7a1f4816e15e93308e913310e5b.jpg",
+    "coverData": " data-id=\"1670112\" data-title=\"Tuesdays With Morrie\" data-author=\"Albom Mitch\"",
+    "hash": "66d26d"
+  },
+  {
+    "id": 11716172,
+    "isbn": "9781786892706",
+    "url": "/book/lXk3xeJNXa/the-midnight-library.html",
+    "title": "The Midnight Library",
+    "author": "Matt Haig",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/aa758ee92032177e5dbf1f16f77538e5c42f95ec65532e8b86ff5ab9ab29404c.jpg",
+    "coverData": " data-id=\"11716172\" data-title=\"The Midnight Library\" data-author=\"Matt Haig\"",
+    "hash": "93be1c"
+  },
+  {
+    "id": 21841670,
+    "isbn": "",
+    "url": "/book/LAnjaNzLAb/1984.html",
+    "title": "1984",
+    "author": "George Orwell",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/e22aba245fd54af7304d93e66ecbfe6efb719a014e7a6085177d0e963e9a9792.jpg",
+    "coverData": " data-id=\"21841670\" data-title=\"1984\" data-author=\"George Orwell\"",
+    "hash": "96dd85"
+  },
+  {
+    "id": 129335699,
+    "isbn": "",
+    "url": "/book/arGdMBZpXD/the-things-we-never-say.html",
+    "title": "The Things We Never Say",
+    "author": "Elizabeth Strout",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/65119dce00d55c926869055b6d080ca736e7d3a91f34affbb2f95f6bfee204f9.jpg",
+    "coverData": " data-id=\"129335699\" data-title=\"The Things We Never Say\" data-author=\"Elizabeth Strout\"",
+    "hash": "ee3254"
+  },
+  {
+    "id": 123488382,
+    "isbn": "9780593733325",
+    "url": "/book/BAjR0djnAy/strangers-a-memoir-of-marriage.html",
+    "title": "Strangers - A Memoir of Marriage",
+    "author": "Belle Burden",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/e4446b9895dbd4071f25620cf4a12376cc79959012f05cb137c2b9c31496aa19.jpg",
+    "coverData": " data-id=\"123488382\" data-title=\"Strangers - A Memoir of Marriage\" data-author=\"Belle Burden\"",
+    "hash": "61c5c3"
+  },
+  {
+    "id": 5781799,
+    "isbn": "9781501197277",
+    "url": "/book/arGKmqamrD/the-courage-to-be-disliked-the-japanese-phenomenon-that-shows-you-how-to-change-your-life-and-achie.html",
+    "title": "The Courage to Be Disliked: The Japanese Phenomenon That Shows You How to Change Your Life and Achieve Real Happiness",
+    "author": "Ichiro Kishimi, Fumitake Koga",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/717fc28affdd59acea886bf95fd7cc0be2d6ce6813fe6256034c5d04b2f8f7fe.jpg",
+    "coverData": " data-id=\"5781799\" data-title=\"The Courage to Be Disliked: The Japanese Phenomenon That Shows You How to Change Your Life and Achieve Real Happiness\" data-author=\"Ichiro Kishimi, Fumitake Koga\"",
+    "hash": "77b2eb"
+  },
+  {
+    "id": 126700810,
+    "isbn": "9780063473744",
+    "url": "/book/RAZD9OMgry/taipei-story.html",
+    "title": "Taipei Story",
+    "author": "R. F. Kuang, Rebecca F. Kuang",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/05d5e040be37a65e5f3051c94e4aac8e20756bda1e253411f6e5565ffdcd19d6.jpg",
+    "coverData": " data-id=\"126700810\" data-title=\"Taipei Story\" data-author=\"R. F. Kuang, Rebecca F. Kuang\"",
+    "hash": "e6d93c"
+  },
+  {
+    "id": 26749551,
+    "isbn": "9781635575644",
+    "url": "/book/gX8KaWb0rV/piranesi.html",
+    "title": "Piranesi",
+    "author": "Susanna Clarke",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/7d6a984de2aa1636a368f7627ab618ee2a508ea598876b01dd924263a6c18005.jpg",
+    "coverData": " data-id=\"26749551\" data-title=\"Piranesi\" data-author=\"Susanna Clarke\"",
+    "hash": "6122ae"
+  },
+  {
+    "id": 28448834,
+    "isbn": "",
+    "url": "/book/6XaDq3G7rO/harry-potter.html",
+    "title": "Harry Potter",
+    "author": "J.K. Rowling",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/a6df99daac76a77dd45ca0cbd9cff322d8b9b54128608786fe7045dfbef1adcf.jpg",
+    "coverData": " data-id=\"28448834\" data-title=\"Harry Potter\" data-author=\"J.K. Rowling\"",
+    "hash": "b6829f"
+  },
+  {
+    "id": 17564616,
+    "isbn": "B002MQYOFW",
+    "url": "/book/lrV89Q0ZA1/the-hunger-games-hunger-games-trilogy-book-1.html",
+    "title": "The Hunger Games (Hunger Games Trilogy, Book 1)",
+    "author": "Collins, Suzanne",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/3b591115136f9d5251316cc134d670caf4af28b93986bff4c74f947d9e38c9e8.jpg",
+    "coverData": " data-id=\"17564616\" data-title=\"The Hunger Games (Hunger Games Trilogy, Book 1)\" data-author=\"Collins, Suzanne\"",
+    "hash": "18ea2c"
+  },
+  {
+    "id": 11735659,
+    "isbn": "9780593099322",
+    "url": "/book/Krogw359re/dune.html",
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/29bac56b673fc7cf5a7563c78f3155c44cc64a9300e8da251ba6c0b2f921e697.jpg",
+    "coverData": " data-id=\"11735659\" data-title=\"Dune\" data-author=\"Frank Herbert\"",
+    "hash": "7659fb"
+  },
+  {
+    "id": 129214802,
+    "isbn": "9781101592434",
+    "url": "/book/EXMGa9J3PN/hollywood-ending.html",
+    "title": "Hollywood, Ending",
+    "author": "John Green",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/10a487ab2d05b0f40c3ecdf868854bf2fee14b921f40cf9cba61eecec206b3d3.jpg",
+    "coverData": " data-id=\"129214802\" data-title=\"Hollywood, Ending\" data-author=\"John Green\"",
+    "hash": "91ff08"
+  },
+  {
+    "id": 119684129,
+    "isbn": "9781960416179",
+    "url": "/book/wXRGYQWKAv/the-poison-daughter.html",
+    "title": "The Poison Daughter",
+    "author": "Masterson, Sheila",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/0388276de28e2bf4e5121ec7c0c9a3826ccbdc079d1a323244b5b6713632d6fc.jpg",
+    "coverData": " data-id=\"119684129\" data-title=\"The Poison Daughter\" data-author=\"Masterson, Sheila\"",
+    "hash": "1c7c32"
+  },
+  {
+    "id": 127123240,
+    "isbn": "",
+    "url": "/book/vAlq9jgOPo/mad-mabel.html",
+    "title": "Mad Mabel",
+    "author": "Sally Hepworth",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/8f91fa33518cf569a916f9afed4ba918844557ed137c713fa9778901b6588648.jpg",
+    "coverData": " data-id=\"127123240\" data-title=\"Mad Mabel\" data-author=\"Sally Hepworth\"",
+    "hash": "9b0f78"
+  },
+  {
+    "id": 29225682,
+    "isbn": "B00TG1CZFC",
+    "url": "/book/BAj7WDY9Py/the-deal-offcampus-book-1.html",
+    "title": "The Deal (Off-Campus, Book 1)",
+    "author": "Elle Kennedyy",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/2224e747884add7f36debd2517369deaca01d61ef9d9a5592e314a7bb282961e.jpg",
+    "coverData": " data-id=\"29225682\" data-title=\"The Deal (Off-Campus, Book 1)\" data-author=\"Elle Kennedyy\"",
+    "hash": "3c17bc"
+  },
+  {
+    "id": 17913839,
+    "isbn": "9780593189641",
+    "url": "/book/VrwNW1VBP1/atomic-habits-an-easy-proven-way-to-build-good-habits-break-bad-ones.html",
+    "title": "Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones",
+    "author": "James Clear",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/badd9b750e753efed29b50f9d6ef3e3af53670340deba13f359e659e98744333.jpg",
+    "coverData": " data-id=\"17913839\" data-title=\"Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones\" data-author=\"James Clear\"",
+    "hash": "c6d52f"
+  },
+  {
+    "id": 1571773,
+    "isbn": "9781451673319",
+    "url": "/book/2wXRD15oPv/fahrenheit-451.html",
+    "title": "Fahrenheit 451",
+    "author": "Ray Bradbury",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/dcda13ab706c7b9cd6ab86af8e49c5ec99efe8fbfbbb188bb1064f2621cf1a4a.webp",
+    "coverData": " data-id=\"1571773\" data-title=\"Fahrenheit 451\" data-author=\"Ray Bradbury\"",
+    "hash": "e2bbea"
+  },
+  {
+    "id": 129035792,
+    "isbn": "9780356522999",
+    "url": "/book/YX3WwWyNXy/the-knave-and-the-moon.html",
+    "title": "The Knave and the Moon",
+    "author": "Rachel Gillig",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/ace2a42c0d120049bc834596dc788905451cf8d266a79c88bf0b0811ccfee20b.jpg",
+    "coverData": " data-id=\"129035792\" data-title=\"The Knave and the Moon\" data-author=\"Rachel Gillig\"",
+    "hash": "b20390"
+  },
+  {
+    "id": 16840595,
+    "isbn": "B014DUR7L2",
+    "url": "/book/gX8v19q3PV/never-split-the-difference-negotiating-as-if-your-life-depended-on-it.html",
+    "title": "Never Split the Difference: Negotiating As If Your Life Depended On It",
+    "author": "Chris Voss, Tahl Raz",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/1d5b120d5e283d028ead1ae47663c05d87b80cd5bfc2020eb2793a3d05a8a0f7.jpg",
+    "coverData": " data-id=\"16840595\" data-title=\"Never Split the Difference: Negotiating As If Your Life Depended On It\" data-author=\"Chris Voss, Tahl Raz\"",
+    "hash": "5da845"
+  },
+  {
+    "id": 3558229,
+    "isbn": "9780722532935",
+    "url": "/book/2wXRYwBKrv/the-alchemist.html",
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/genesis/3a75a8cd9ee2fa83b1a6ffbbc66d84df8873304454e60d2ea50554e8e9a8709e.jpg",
+    "coverData": " data-id=\"3558229\" data-title=\"The Alchemist\" data-author=\"Paulo Coelho\"",
+    "hash": "b2899c"
+  },
+  {
+    "id": 123963372,
+    "isbn": "",
+    "url": "/book/lXkp3R2OAa/may-we-feed-the-king.html",
+    "title": "May We Feed the King",
+    "author": "Rebecca Perry",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/8070f16da07d715daf14d64eba9790bfddd38a99087ac6cbcae0dabf58fb1104.jpg",
+    "coverData": " data-id=\"123963372\" data-title=\"May We Feed the King\" data-author=\"Rebecca Perry\"",
+    "hash": "5b681d"
+  },
+  {
+    "id": 29451049,
+    "isbn": "",
+    "url": "/book/jPd17xjQr5/mockingjay.html",
+    "title": "Mockingjay",
+    "author": "Suzanne Collins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/fec2872a9490457c769351f11351de9d61a2a1e0b915d3b0ae17b83c637ef242.jpg",
+    "coverData": " data-id=\"29451049\" data-title=\"Mockingjay\" data-author=\"Suzanne Collins\"",
+    "hash": "aad425"
+  },
+  {
+    "id": 129062455,
+    "isbn": "",
+    "url": "/book/arGdvD1ZXD/an-illustrated-guide-to-ai-agents-concepts-and-code-for-building-agents-with-llms-tools-and-memor.html",
+    "title": "An Illustrated Guide to AI Agents: Concepts and Code for Building Agents with LLMs, Tools, and Memory",
+    "author": "Maarten Grootendorst, Jay Alammar",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/b7bdbc61c442e151dba356b98cdeb09309b4ec90c51757a9d5d55a705cc691dd.jpg",
+    "coverData": " data-id=\"129062455\" data-title=\"An Illustrated Guide to AI Agents: Concepts and Code for Building Agents with LLMs, Tools, and Memory\" data-author=\"Maarten Grootendorst, Jay Alammar\"",
+    "hash": "9f0313"
+  },
+  {
+    "id": 127023974,
+    "isbn": "",
+    "url": "/book/zAJwpDndPq/campus-drivers-1-fast-lane.html",
+    "title": "Campus Drivers 1: Fast Lane",
+    "author": "C.S. Quill",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/fcdfaec2a9dca0f1b2fa458255f0c0b2885153e1149e2a6d3277e9dfce1e7575.jpg",
+    "coverData": " data-id=\"127023974\" data-title=\"Campus Drivers 1: Fast Lane\" data-author=\"C.S. Quill\"",
+    "hash": "df8f58"
+  },
+  {
+    "id": 11097837,
+    "isbn": "",
+    "url": "/book/nr1ElYzDrJ/catching-fire.html",
+    "title": "Catching Fire",
+    "author": "Suzanne Collins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/33c374d3c1955c9a2e87c9d2d2e8e663211a0dfb73d74366927c630643feb415.jpg",
+    "coverData": " data-id=\"11097837\" data-title=\"Catching Fire\" data-author=\"Suzanne Collins\"",
+    "hash": "370669"
+  },
+  {
+    "id": 116443494,
+    "isbn": "",
+    "url": "/book/KA2yBOnBXw/little-prince.html",
+    "title": "Little Prince",
+    "author": "Antoine De Saint Exupéry",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/61054069cb6ddb6dd737e1351c46490a488bc7eaec203be35a866630817100f7.jpg",
+    "coverData": " data-id=\"116443494\" data-title=\"Little Prince\" data-author=\"Antoine De Saint Exupéry\"",
+    "hash": "10a21d"
+  },
+  {
+    "id": 123532968,
+    "isbn": "0642572243906",
+    "url": "/book/pP57M108Xq/building-ai-agent-platforms-tools-and-tactics-to-scale-ai-applications-across-the-enterprise.html",
+    "title": "Building AI Agent Platforms: Tools and Tactics to Scale AI Applications Across the Enterprise",
+    "author": "Ben O'Mahony, Fabian Nonnenmacher",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/e706c8a5442f66ed774ce703d3db98b4b89e101f8f4c6577d374c9763e015ae1.png",
+    "coverData": " data-id=\"123532968\" data-title=\"Building AI Agent Platforms: Tools and Tactics to Scale AI Applications Across the Enterprise\" data-author=\"Ben O&apos;Mahony, Fabian Nonnenmacher\"",
+    "hash": "3320f7"
+  },
+  {
+    "id": 118429543,
+    "isbn": "9780345807014",
+    "url": "/book/WAqqx66dAE/the-autobiography-of-red.html",
+    "title": "The Autobiography of Red",
+    "author": "Anne Carson",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/8145af6312f7c61548121c773851c3f208ceacf1425264ef8fed339a04a69e95.jpg",
+    "coverData": " data-id=\"118429543\" data-title=\"The Autobiography of Red\" data-author=\"Anne Carson\"",
+    "hash": "bfe70e"
+  },
+  {
+    "id": 129247863,
+    "isbn": "9780385550550",
+    "url": "/book/KrWND9maPl/the-french-illusion.html",
+    "title": "The French Illusion",
+    "author": "John Grisham",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/2466b330a15ffc0e84b2fca26d28e42975fe26185c667c9e52cc40b3680e5e93.jpg",
+    "coverData": " data-id=\"129247863\" data-title=\"The French Illusion\" data-author=\"John Grisham\"",
+    "hash": "b87d39"
+  },
+  {
+    "id": 18837245,
+    "isbn": "9780241252109",
+    "url": "/book/NrY1G126r7/white-nights.html",
+    "title": "White Nights",
+    "author": "Fyodor Dostoyevsky",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/229c4da758b25130e3f67f09a4057034200d179068505a815b97bbff3694877e.jpg",
+    "coverData": " data-id=\"18837245\" data-title=\"White Nights\" data-author=\"Fyodor Dostoyevsky\"",
+    "hash": "f877b0"
+  },
+  {
+    "id": 633777,
+    "isbn": "9780071433341",
+    "url": "/book/3orQMNO0rG/how-to-talk-to-anyone-92-little-tricks-for-big-success-in-relationships.html",
+    "title": "How to Talk to Anyone: 92 Little Tricks for Big Success in Relationships",
+    "author": "Leil Lowndes",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/genesis/3b8ad0fb50e2c55b4a0a1678ce1a30de3ac5c20e28f8fff753f439c3b34efef2.jpg",
+    "coverData": " data-id=\"633777\" data-title=\"How to Talk to Anyone: 92 Little Tricks for Big Success in Relationships\" data-author=\"Leil Lowndes\"",
+    "hash": "0daf3c"
+  },
+  {
+    "id": 124853544,
+    "isbn": "",
+    "url": "/book/xApdOR2yAy/claude-code-the-definitive-guide-to-agentic-development.html",
+    "title": "Claude Code: The Definitive Guide to Agentic Development",
+    "author": "Claude Code, Vladimir Korostyshevskiy",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/fa804c6bd218422a56ca40ac474ca6758c8e3972949a515891667adb1b2177fc.jpg",
+    "coverData": " data-id=\"124853544\" data-title=\"Claude Code: The Definitive Guide to Agentic Development\" data-author=\"Claude Code, Vladimir Korostyshevskiy\"",
+    "hash": "75742f"
+  },
+  {
+    "id": 24119345,
+    "isbn": "",
+    "url": "/book/NrYQNQ87r7/pride-prejudice.html",
+    "title": "Pride &amp; Prejudice",
+    "author": "Jane Austen",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/8a48b88e650dabf36f2942f0607d98e9ce2dbdbf11aa774885785633423f853e.jpg",
+    "coverData": " data-id=\"24119345\" data-title=\"Pride &amp; Prejudice\" data-author=\"Jane Austen\"",
+    "hash": "04a13c"
+  },
+  {
+    "id": 118433180,
+    "isbn": "",
+    "url": "/book/6PyWd1znXg/how-to-make-money-with-ai-a-stepbystep-guide-for-beginners-learn-real-strategies-to-build-wealth.html",
+    "title": "How to Make Money with AI: A Step-By-Step Guide For Beginners: Learn Real Strategies to Build Wealth With AI",
+    "author": "David Moore",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/5fbfc008b8025f0150fd7c7756d39953e0f70cd2405b36373044a897e23591c7.jpg",
+    "coverData": " data-id=\"118433180\" data-title=\"How to Make Money with AI: A Step-By-Step Guide For Beginners: Learn Real Strategies to Build Wealth With AI\" data-author=\"David Moore\"",
+    "hash": "fc2203"
+  },
+  {
+    "id": 129337612,
+    "isbn": "9781405985451",
+    "url": "/book/qA4Ld5q6Aw/murdoku-volume-1-80-murder-mystery-logic-puzzles.html",
+    "title": "Murdoku: Volume 1 80 murder mystery logic puzzles",
+    "author": "Manuel Garand",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/66cd3cca4aafbc971c470ab19a5057b6bc3b0afd2290d6ae7ef6f63f59a7e3bc.jpg",
+    "coverData": " data-id=\"129337612\" data-title=\"Murdoku: Volume 1 80 murder mystery logic puzzles\" data-author=\"Manuel Garand\"",
+    "hash": "ff7ece"
+  },
+  {
+    "id": 24926554,
+    "isbn": "",
+    "url": "/book/RAZl3M2pry/educated.html",
+    "title": "Educated",
+    "author": "Tara Westover",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/531b958aedb700449652693d73df447c0273a1a10d0d5578981d280a5ce0a550.jpg",
+    "coverData": " data-id=\"24926554\" data-title=\"Educated\" data-author=\"Tara Westover\"",
+    "hash": "99f277"
+  },
+  {
+    "id": 128888627,
+    "isbn": "9780385698450",
+    "url": "/book/yrKm4oeNA9/the-disappearers.html",
+    "title": "The Disappearers",
+    "author": "Marlon James",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/f7898f422df0f476c9764af768441c9527d051684b5399117f739271139da282.jpg",
+    "coverData": " data-id=\"128888627\" data-title=\"The Disappearers\" data-author=\"Marlon James\"",
+    "hash": "e9f5a9"
+  },
+  {
+    "id": 129247910,
+    "isbn": "9798347100231",
+    "url": "/book/RAZ5y22NXy/trust-fall.html",
+    "title": "Trust Fall",
+    "author": "Lynn Painter",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/f0eed3cd4c95c31f41fb5c5c244e321b9aae5ee2ed680e5c4adaf7a89c64eafb.jpg",
+    "coverData": " data-id=\"129247910\" data-title=\"Trust Fall\" data-author=\"Lynn Painter\"",
+    "hash": "8d3d9b"
+  },
+  {
+    "id": 129151920,
+    "isbn": "9781761903175",
+    "url": "/book/vALZaDqGr2/hollow-bones.html",
+    "title": "Hollow Bones",
+    "author": "Jodi Picoult",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/81c4e40672eed1e19b95609d8a80eb7427fb189fdd156f3df8eb76a7f3ebe22e.jpg",
+    "coverData": " data-id=\"129151920\" data-title=\"Hollow Bones\" data-author=\"Jodi Picoult\"",
+    "hash": "4730e7"
+  },
+  {
+    "id": 3948622,
+    "isbn": "",
+    "url": "/book/pXeexWa4Xo/charlottes-web.html",
+    "title": "Charlotte's Web",
+    "author": "E. B. White",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/440b866af70805f7950fbba0b6d64a6605af818140db6f8b7e7de8714067f6f9.jpg",
+    "coverData": " data-id=\"3948622\" data-title=\"Charlotte&apos;s Web\" data-author=\"E. B. White\"",
+    "hash": "b02b90"
+  },
+  {
+    "id": 129308339,
+    "isbn": "9798217059706",
+    "url": "/book/VrwWYxY2r1/vibe-the-secrets-of-strong-connections-in-a-lonely-world.html",
+    "title": "Vibe: The Secrets of Strong Connections in a Lonely World",
+    "author": "Adam Grant",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/539242790226b808796c37a7d1813145ba3027190b1efa5040c94b9564b5b4d1.jpg",
+    "coverData": " data-id=\"129308339\" data-title=\"Vibe: The Secrets of Strong Connections in a Lonely World\" data-author=\"Adam Grant\"",
+    "hash": "47e9ce"
+  },
+  {
+    "id": 16854919,
+    "isbn": "",
+    "url": "/book/KrWjDRJBPl/the-lord-of-the-rings-the-fellowship-of-the-rings-the-two-towers-the-return-of-the-king.html",
+    "title": "The Lord of the Rings (The Fellowship of the Rings, The Two Towers, The Return of the King)",
+    "author": "J.R.R. Tolkien",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/83a9e4d289a846b167a68df29ccc2384b1903edec59776580eb183b470165d95.jpg",
+    "coverData": " data-id=\"16854919\" data-title=\"The Lord of the Rings (The Fellowship of the Rings, The Two Towers, The Return of the King)\" data-author=\"J.R.R. Tolkien\"",
+    "hash": "24358c"
+  },
+  {
+    "id": 5282126,
+    "isbn": "9780375969027",
+    "url": "/book/LAnVQ8DkAb/wonder.html",
+    "title": "Wonder",
+    "author": "Palacio R.J.",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/6ad7ae08c2826cf9b32e5a9842a7faea9ad410b8ab5cafaf3ed6d2aa78c1de48.jpg",
+    "coverData": " data-id=\"5282126\" data-title=\"Wonder\" data-author=\"Palacio R.J.\"",
+    "hash": "d6597c"
+  },
+  {
+    "id": 117815699,
+    "isbn": "9780356522968",
+    "url": "/book/arGpv4emXD/the-knight-and-the-moth.html",
+    "title": "The Knight and the Moth",
+    "author": "Rachel Gillig",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/db8b32887b0b8d39362cf9aa4fbba5d616cc5dea48103328edcc44dfdf06ecd5.jpg",
+    "coverData": " data-id=\"117815699\" data-title=\"The Knight and the Moth\" data-author=\"Rachel Gillig\"",
+    "hash": "336f2e"
+  },
+  {
+    "id": 11712784,
+    "isbn": "9780307719232",
+    "url": "/book/vAl3DGYeXo/why-nations-fail-the-origins-of-power-prosperity-and-poverty.html",
+    "title": "Why Nations Fail: The Origins of Power, Prosperity, and Poverty",
+    "author": "Daron Acemoglu, James Robinson",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/423b8d6052a4366ce7297935a51f45a8e3131eb0d292fa887b2ee6ffc4c95e75.jpg",
+    "coverData": " data-id=\"11712784\" data-title=\"Why Nations Fail: The Origins of Power, Prosperity, and Poverty\" data-author=\"Daron Acemoglu, James Robinson\"",
+    "hash": "d1bd71"
+  },
+  {
+    "id": 17527628,
+    "isbn": "9780349411910",
+    "url": "/book/lXk62pe1ra/deep-work-rules-for-focused-success-in-a-distracted-world.html",
+    "title": "Deep Work: Rules for Focused Success in a Distracted World",
+    "author": "Cal Newport",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/4394b48832e69309a38dee9214aa3bb9b09a012721333b0ed0abd092d2947cce.jpg",
+    "coverData": " data-id=\"17527628\" data-title=\"Deep Work: Rules for Focused Success in a Distracted World\" data-author=\"Cal Newport\"",
+    "hash": "de969e"
+  },
+  {
+    "id": 1968580,
+    "isbn": "9781599906959",
+    "url": "/book/y6PyEjmoPg/throne-of-glass.html",
+    "title": "Throne of Glass",
+    "author": "Sarah J. Maas",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/b07723cd098599fb4fd2c5b82dfbcee2d0ebd67258314d583a14808d23127311.jpg",
+    "coverData": " data-id=\"1968580\" data-title=\"Throne of Glass\" data-author=\"Sarah J. Maas\"",
+    "hash": "275b2a"
+  },
+  {
+    "id": 24253049,
+    "isbn": "9780735211292",
+    "url": "/book/jPdYbRNqr5/atomic-habits-tiny-changes-remarkable-results.html",
+    "title": "Atomic Habits: Tiny Changes, Remarkable Results",
+    "author": "James Clear",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/530356244e81f5293902ff793e4fb9b7e306d2cb036b4a7198ead25862ca7b12.jpg",
+    "coverData": " data-id=\"24253049\" data-title=\"Atomic Habits: Tiny Changes, Remarkable Results\" data-author=\"James Clear\"",
+    "hash": "ae18d7"
+  },
+  {
+    "id": 11686420,
+    "isbn": "B01A8ZNWXS",
+    "url": "/book/vALJ2Blar2/a-court-of-mist-and-fury.html",
+    "title": "A Court of Mist and Fury",
+    "author": "Sarah J. Maas",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/58fb87460d2e810ac5b95f96f9b250bc656aa1c57aec957a674546be3336b2a6.jpg",
+    "coverData": " data-id=\"11686420\" data-title=\"A Court of Mist and Fury\" data-author=\"Sarah J. Maas\"",
+    "hash": "03da9e"
+  },
+  {
+    "id": 29969209,
+    "isbn": "",
+    "url": "/book/wrmw9eV5Av/the-ballad-of-songbirds-and-snakes-a-hunger-games-novel-the-hunger-games.html",
+    "title": "The Ballad of Songbirds and Snakes (A Hunger Games Novel) (The Hunger Games)",
+    "author": "Suzanne Collins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/7d9dc693e04c389b3faa4d4fb8b55827b848126a15cd7debf64104484e679b08.jpg",
+    "coverData": " data-id=\"29969209\" data-title=\"The Ballad of Songbirds and Snakes (A Hunger Games Novel) (The Hunger Games)\" data-author=\"Suzanne Collins\"",
+    "hash": "170df2"
+  },
+  {
+    "id": 129282763,
+    "isbn": "9780063488359",
+    "url": "/book/KrWND39nPl/once-again-always.html",
+    "title": "Once, Again, Always",
+    "author": "Amanda Gayle",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/27f07f202e07fd77f4fa174247e40117664614fec58319b1d1eef0a081dea521.jpg",
+    "coverData": " data-id=\"129282763\" data-title=\"Once, Again, Always\" data-author=\"Amanda Gayle\"",
+    "hash": "cbbc6c"
+  },
+  {
+    "id": 11232448,
+    "isbn": "9780316556330",
+    "url": "/book/YX3eVQbnPy/circe.html",
+    "title": "Circe",
+    "author": "Madeline Miller",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/c0f71d71dc460ee733d47eeeed52ae3db23d03ddfae457792ad716ee81d7204d.jpg",
+    "coverData": " data-id=\"11232448\" data-title=\"Circe\" data-author=\"Madeline Miller\"",
+    "hash": "c96388"
+  },
+  {
+    "id": 88580429,
+    "isbn": "",
+    "url": "/book/wXRLN5l8Pv/ai-engineering-building-applications-with-foundation-models.html",
+    "title": "AI Engineering: Building Applications with Foundation Models",
+    "author": "Chip Huyen",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/73413b92347d0283de3921fba0699cc495bd065bc5b4067eadcf581be4f4c37d.jpg",
+    "coverData": " data-id=\"88580429\" data-title=\"AI Engineering: Building Applications with Foundation Models\" data-author=\"Chip Huyen\"",
+    "hash": "4e39e0"
+  },
+  {
+    "id": 6091462,
+    "isbn": "9781101904220",
+    "url": "/book/7Azb81QzAv/dark-matter.html",
+    "title": "Dark Matter",
+    "author": "Blake Crouch",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/6a745d9a053e45cba8f23dede7cbe37fc309157cad089a7ad755e85fbdbc1081.jpg",
+    "coverData": " data-id=\"6091462\" data-title=\"Dark Matter\" data-author=\"Blake Crouch\"",
+    "hash": "a81c37"
+  },
+  {
+    "id": 25071913,
+    "isbn": "9780063250833",
+    "url": "/book/9rE0VYlePl/yellowface.html",
+    "title": "Yellowface",
+    "author": "R. F. Kuang, Rebecca F. Kuang",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/6210064b1e33b450c28543b0dfd8ebc94b142fb6d0bcbe6568866bfd3ce9357d.jpg",
+    "coverData": " data-id=\"25071913\" data-title=\"Yellowface\" data-author=\"R. F. Kuang, Rebecca F. Kuang\"",
+    "hash": "bfe409"
+  },
+  {
+    "id": 18629414,
+    "isbn": "B08T6XN4FP",
+    "url": "/book/4Avq0w9zXa/the-love-hypothesis.html",
+    "title": "The Love Hypothesis",
+    "author": "Ali Hazelwood",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/a89f2ce1424d61065a73e8d77b3c67bddc1ec7f12e0f4b8a60e58c6f3d83ef5a.jpg",
+    "coverData": " data-id=\"18629414\" data-title=\"The Love Hypothesis\" data-author=\"Ali Hazelwood\"",
+    "hash": "06236a"
+  },
+  {
+    "id": 129337653,
+    "isbn": "9781538780060",
+    "url": "/book/wrmmzjx2rv/a-married-little-christmas.html",
+    "title": "A Married Little Christmas",
+    "author": "Abby Jimenez",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/4d772600c491ecd694f35a3b133b0a7738407796aabefd609c7829edc1dec16f.jpg",
+    "coverData": " data-id=\"129337653\" data-title=\"A Married Little Christmas\" data-author=\"Abby Jimenez\"",
+    "hash": "42d9cb"
+  },
+  {
+    "id": 30356201,
+    "isbn": "B00WASWK7Q",
+    "url": "/book/NrYgnRaBA7/the-mistake-offcampus-book-2.html",
+    "title": "The Mistake (Off-Campus Book 2)",
+    "author": "Elle Kennedy",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/727e0283eb91c58096fefe3fec4f230169292d82763212ea7744bf5756871a0e.jpg",
+    "coverData": " data-id=\"30356201\" data-title=\"The Mistake (Off-Campus Book 2)\" data-author=\"Elle Kennedy\"",
+    "hash": "aeeabf"
+  },
+  {
+    "id": 5816907,
+    "isbn": "9798688591507",
+    "url": "/book/gX84l7zkXV/dungeon-crawler-carl.html",
+    "title": "Dungeon Crawler Carl",
+    "author": "Matt Dinniman",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/84b4f641ae9b1c7908b57592a734f7a5097df9396e1b39663e79ba0eb08b704b.jpg",
+    "coverData": " data-id=\"5816907\" data-title=\"Dungeon Crawler Carl\" data-author=\"Matt Dinniman\"",
+    "hash": "afb6a3"
+  },
+  {
+    "id": 124958351,
+    "isbn": "",
+    "url": "/book/gX8oMbzBrV/black-bag.html",
+    "title": "Black Bag",
+    "author": "Luke Kennard",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/706a4f1426ae3461d93ff5e34e7bebd07918d37e664340280fec90b715688ddc.jpg",
+    "coverData": " data-id=\"124958351\" data-title=\"Black Bag\" data-author=\"Luke Kennard\"",
+    "hash": "99abf0"
+  },
+  {
+    "id": 11097840,
+    "isbn": "",
+    "url": "/book/vAl1oxWePo/the-hunger-games.html",
+    "title": "The Hunger Games",
+    "author": "Suzanne Collins",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/9a25745cb9bb1e18ac44daa7011e1b0cffa58aad8c1a39102bf41e0634f2ad3c.jpg",
+    "coverData": " data-id=\"11097840\" data-title=\"The Hunger Games\" data-author=\"Suzanne Collins\"",
+    "hash": "1aa975"
+  },
+  {
+    "id": 127511489,
+    "isbn": "9781037208164",
+    "url": "/book/NrYxJoOmP7/whistler.html",
+    "title": "Whistler",
+    "author": "Ann Patchett",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/74283f5ecfcef32fce8dd17d7a5564f6a4ee3f6881f722385efaabf7c058b3e3.jpg",
+    "coverData": " data-id=\"127511489\" data-title=\"Whistler\" data-author=\"Ann Patchett\"",
+    "hash": "bd13dd"
+  },
+  {
+    "id": 1897874,
+    "isbn": "",
+    "url": "/book/9zAJdgJdrq/the-stranger.html",
+    "title": "The Stranger",
+    "author": "Albert Camus",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/b4867d8ee7b034163f24032ab35c94e363a76115700c1b8777a96a8904fbdbd6.jpg",
+    "coverData": " data-id=\"1897874\" data-title=\"The Stranger\" data-author=\"Albert Camus\"",
+    "hash": "3db455"
+  },
+  {
+    "id": 19289776,
+    "isbn": "9780374275631",
+    "url": "/book/5Xgm37nDPb/thinking-fast-and-slow.html",
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/03c6bcce2880fcb3d30de0ec4a715a366259c905446e36984705d69725d0d8fc.jpg",
+    "coverData": " data-id=\"19289776\" data-title=\"Thinking, Fast and Slow\" data-author=\"Daniel Kahneman\"",
+    "hash": "635f9b"
+  },
+  {
+    "id": 1780995,
+    "isbn": "",
+    "url": "/book/lgX8ZNVKPV/how-to-win-friends-and-influence-people.html",
+    "title": "How To Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/foreignfiction/e45e77fec90c16fbdb4892ea655669c89638b6ae5e837851eb0b237d9c4f0bbe.jpg",
+    "coverData": " data-id=\"1780995\" data-title=\"How To Win Friends and Influence People\" data-author=\"Dale Carnegie\"",
+    "hash": "032ee5"
+  },
+  {
+    "id": 28061467,
+    "isbn": "",
+    "url": "/book/9XxqM6ydAD/animal-farm.html",
+    "title": "Animal Farm",
+    "author": "George Orwell",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/2240953cbf6249f69183caa59035feadc34736682075367e0b2ce13ee1730550.jpg",
+    "coverData": " data-id=\"28061467\" data-title=\"Animal Farm\" data-author=\"George Orwell\"",
+    "hash": "f80540"
+  },
+  {
+    "id": 19007570,
+    "isbn": "9780140280197",
+    "url": "/book/LAnjgjBOAb/the-48-laws-of-power.html",
+    "title": "The 48 Laws of Power",
+    "author": "Robert Greene",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/49d363eab23e91c9b5d4bfde2925f11f0d25f3f33cd521d227648fb3dd2caeb0.jpg",
+    "coverData": " data-id=\"19007570\" data-title=\"The 48 Laws of Power\" data-author=\"Robert Greene\"",
+    "hash": "a2ebc2"
+  },
+  {
+    "id": 43728895,
+    "isbn": "",
+    "url": "/book/gX8pE0DBXV/thinking-fast-and-slow.html",
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/d83ce7cfc5d59d471786fd07c57ace1bbc2858ae2ad15645cfe22b7ec87a58a0.jpg",
+    "coverData": " data-id=\"43728895\" data-title=\"Thinking, Fast and Slow\" data-author=\"Daniel Kahneman\"",
+    "hash": "d79ac5"
+  },
+  {
+    "id": 117069468,
+    "isbn": "",
+    "url": "/book/pP5yDa47Pq/vibe-coding-the-future-of-programming-first-early-release.html",
+    "title": "Vibe Coding: The Future of Programming (First Early Release)",
+    "author": "Addy Osmani",
+    "cover": "https://s3proxy-alp2-covers.cdn-zlib.sk/covers299/collections/userbooks/bb6400b4d5e351f506b004d4c286a4f24c3e85abadf4b320199340b050156bca.png",
+    "coverData": " data-id=\"117069468\" data-title=\"Vibe Coding: The Future of Programming (First Early Release)\" data-author=\"Addy Osmani\"",
+    "hash": "a2d259"
+  }
+]

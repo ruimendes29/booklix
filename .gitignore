@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Frontend
+web/node_modules/
+web/dist/
+
+# Downloaded books used by tests (never commit books)
+tests/fixtures/*.epub
+*.part
+
+.DS_Store

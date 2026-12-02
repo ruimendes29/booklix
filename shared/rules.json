@@ -1,0 +1,81 @@
+{
+  "email": {
+    "type": "email",
+    "maxLength": 254,
+    "required": true
+  },
+  "password": {
+    "type": "password",
+    "maxLength": 200,
+    "required": true
+  },
+  "query": {
+    "type": "text",
+    "minLength": 1,
+    "maxLength": 200,
+    "required": true
+  },
+  "language": {
+    "type": "text",
+    "maxLength": 40,
+    "pattern": "^[a-z ]*$"
+  },
+  "extension": {
+    "type": "enum",
+    "values": [
+      "epub",
+      "pdf",
+      "mobi",
+      "azw3",
+      "fb2",
+      "txt"
+    ]
+  },
+  "yearFrom": {
+    "type": "int",
+    "min": 1000,
+    "max": 2100
+  },
+  "yearTo": {
+    "type": "int",
+    "min": 1000,
+    "max": 2100
+  },
+  "page": {
+    "type": "int",
+    "min": 1,
+    "max": 100
+  },
+  "bookId": {
+    "type": "int",
+    "min": 1,
+    "max": 9999999999,
+    "required": true
+  },
+  "bookHash": {
+    "type": "text",
+    "maxLength": 32,
+    "pattern": "^[0-9a-f]+$",
+    "required": true
+  },
+  "koboKey": {
+    "type": "text",
+    "maxLength": 4,
+    "minLength": 4,
+    "pattern": "^[23456789ACDEFGHJKLMNPRSTUVWXYZ]{4}$",
+    "required": true,
+    "message": "Código inválido: 4 caracteres, sem 0, 1, B, I, O nem Q."
+  },
+  "geminiKey": {
+    "type": "text",
+    "minLength": 20,
+    "maxLength": 100,
+    "pattern": "^[A-Za-z0-9._-]+$",
+    "message": "Chave inválida: só letras, números, ponto, - e _.",
+    "required": true
+  },
+  "author": {
+    "type": "text",
+    "maxLength": 200
+  }
+}
