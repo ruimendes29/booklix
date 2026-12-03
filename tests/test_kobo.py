@@ -2,9 +2,9 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from zlib_web import kobo, vpn
-from zlib_web.server import create_app
-from zlib_web.session import MemoryStore
+from booklix import kobo, vpn
+from booklix.server import create_app
+from booklix.session import MemoryStore
 
 
 def fake_site(seen):

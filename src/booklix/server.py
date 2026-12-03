@@ -18,15 +18,16 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import kobo, kobo_usb, langs, library, recommend, rules, tastes, vpn
+from . import kobo, kobo_usb, langs, legacy, library, recommend, rules, tastes, vpn
 from .api import ZLib, ZLibError
 from .catalog import Catalog, card, group_cards, group_key, plain, same_author, short_title, words
 from .downloads import FOLDER, Downloads
+from .profiles import Profiles
 from .session import KeychainStore
 
 HOST, PORT = "127.0.0.1", 8000
 DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
-COVER_CACHE = Path.home() / ".cache" / "zlib-web" / "covers"
+COVER_CACHE = Path.home() / ".cache" / "booklix" / "covers"
 # Só se faz proxy para o CDN de capas da Z-Library (evita usar o servidor para pedir URLs arbitrários).
 COVER_HOSTS = (".cdn-zlib.sk",)
 
@@ -46,24 +47,40 @@ def other_editions(zlib, d: dict) -> list[dict]:
 
 
 def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = COVER_CACHE, store=None,
-               download_folder: Path = FOLDER, kobo_http=None, volumes: Path = kobo_usb.VOLUMES,
-               gemini_http=None, trash_dir: Path = library.TRASH, tastes_dir: Path = tastes.FOLDER) -> FastAPI:
-    app = FastAPI(title="zlib-web", docs_url=None, redoc_url=None, openapi_url=None)
+               download_folder: Path = FOLDER, kobo_http=None, volumes: Path | None = kobo_usb.VOLUMES,
+               gemini_http=None, trash_dir: Path | None = library.TRASH, tastes_dir: Path | None = None) -> FastAPI:
+    app = FastAPI(title="Booklix", docs_url=None, redoc_url=None, openapi_url=None)
     zlib = zlib or ZLib(guard=guard)
     store = store or KeychainStore()
     gemini_http = gemini_http or recommend.client(guard)
 
-    my = tastes.Tastes(tastes_dir)
+    profiles = Profiles(tastes_dir or tastes.FOLDER, lambda: [b["file"] for b in library.list_books(download_folder)])
+    app.state.profiles = profiles  # para os testes
+    catalogs: dict[str, Catalog] = {}
+    details: dict = {}  # detalhes dos livros da Z-Library, iguais para todos os perfis
 
-    def recommender(downloaded, popular):
-        key = store.get_gemini()
-        if not key:
-            return None
-        return recommend.recommend(gemini_http, key, downloaded, popular, liked=my.likes(), kobo=my.kobo()["books"])
+    def catalog_for(pid: str) -> Catalog:
+        """Página inicial e recomendações de cada perfil, a partir dos seus livros, gostos e Kobo."""
+        if pid not in catalogs:
+            my = profiles.tastes(pid)
 
-    catalog = Catalog(zlib, library=lambda: library.list_books(download_folder), recommender=recommender,
-                      owned=lambda: [b["title"] for b in my.kobo()["books"]],
-                      prefer_lang=lambda: langs.code(my.filters()["language"]))
+            def recommender(downloaded, popular):
+                key = store.get_gemini()
+                if not key:
+                    return None
+                return recommend.recommend(gemini_http, key, downloaded, popular, liked=my.likes(), kobo=my.kobo()["books"])
+
+            catalogs[pid] = Catalog(zlib, library=lambda: library.list_books(download_folder, my.library()),
+                                    recommender=recommender, owned=lambda: [b["title"] for b in my.kobo()["books"]],
+                                    prefer_lang=lambda: langs.code(my.filters()["language"]), details=details)
+        return catalogs[pid]
+
+    def mine(request: Request) -> tastes.Tastes:
+        return profiles.tastes(request.state.profile)
+
+    def catalog(request: Request) -> Catalog:
+        return catalog_for(request.state.profile)
+
     if tokens := store.get():
         zlib.set_tokens(*tokens)
     languages_cache: dict = {}
@@ -77,6 +94,16 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
     def need_login():
         return JSONResponse({"error": "Precisas de entrar na Z-Library.", "login": True}, status_code=401)
 
+    @app.exception_handler(httpx.HTTPError)
+    async def unreachable(request: Request, e: httpx.HTTPError):
+        """Falhas de rede (domínio bloqueado, servidor em baixo) viram uma mensagem, não um 500; a sessão guardada fica."""
+        try:
+            host = e.request.url.host
+        except RuntimeError:  # erro sem pedido associado
+            host = "o servidor"
+        return JSONResponse({"error": f"Não foi possível ligar a {host}. Tenta mais tarde ou muda de servidor na VPN."},
+                            status_code=502)
+
     @app.middleware("http")
     async def vpn_and_json(request: Request, call_next):
         path = request.url.path
@@ -88,6 +115,14 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
                 guard()
             except vpn.VpnError as e:
                 return JSONResponse({"vpn": False, "error": str(e)}, status_code=503)
+            # Perfil escolhido no browser (cabeçalho X-Profile); sem cabeçalho vale o primeiro.
+            pid = request.headers.get("x-profile")
+            if pid is None:
+                request.state.profile = profiles.all()[0]["id"]
+            elif profiles.get(pid):
+                request.state.profile = pid
+            elif not path.startswith("/api/profiles"):
+                return JSONResponse({"error": "Esse perfil já não existe.", "profile": True}, status_code=400)
         return await call_next(request)
 
     # Adicionado por último = corre primeiro: Host estranho (DNS rebinding) nem chega à guarda.
@@ -99,6 +134,36 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
             return {"ok": True, "interface": guard(), "error": None}
         except vpn.VpnError as e:
             return {"ok": False, "interface": None, "error": str(e)}
+
+    @app.get("/api/profiles")
+    def profiles_list():
+        return profiles.all()
+
+    def profile_fields(body: dict):
+        return rules.validate({"profileName": body.get("name"), "profileAvatar": body.get("avatar")},
+                              ["profileName", "profileAvatar"])
+
+    @app.post("/api/profiles")
+    async def profile_create(request: Request):
+        clean, errors = profile_fields(await request.json())
+        if errors:
+            return invalid(errors)
+        return profiles.create(clean["profileName"], clean["profileAvatar"])
+
+    @app.post("/api/profiles/{profile_id}")
+    async def profile_update(profile_id: str, request: Request):
+        clean, errors = profile_fields(await request.json())
+        if errors:
+            return invalid(errors)
+        p = profiles.update(profile_id, clean["profileName"], clean["profileAvatar"])
+        return p or JSONResponse({"error": "Perfil desconhecido."}, status_code=404)
+
+    @app.post("/api/profiles/{profile_id}/delete")
+    def profile_delete(profile_id: str):
+        if not profiles.delete(profile_id):
+            return JSONResponse({"error": "Não dá para apagar: o perfil não existe ou é o único."}, status_code=409)
+        catalogs.pop(profile_id, None)
+        return {"ok": True}
 
     @app.get("/api/session")
     def session():
@@ -200,7 +265,8 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
             d = zlib.book(clean["bookId"], clean["bookHash"])
         except ZLibError as e:
             return JSONResponse({"error": f"A Z-Library não respondeu: {e}"}, status_code=502)
-        return {"jobId": downloads.start(d)}
+        # Livro já descarregado por qualquer perfil: o Downloads reutiliza o ficheiro e só o junta a este perfil.
+        return {"jobId": downloads.start(d, on_done=mine(request).add_file)}
 
     @app.get("/api/download/{job_id}")
     def download_status(job_id: str):
@@ -223,8 +289,8 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
     NOT_FOUND = {"error": "Esse livro não existe na pasta de downloads ou o download ainda não acabou."}
 
     @app.get("/api/library")
-    def library_list():
-        return library.list_books(download_folder)
+    def library_list(request: Request):
+        return library.list_books(download_folder, mine(request).library())
 
     @app.get("/api/library/cover")
     def library_cover(file: str):
@@ -236,24 +302,29 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
 
     @app.post("/api/library/delete")
     async def library_delete(request: Request):
+        my = mine(request)
         path = library.resolve(download_folder, str((await request.json()).get("file") or ""))
-        if not path:
+        if not path or path.name not in my.library():
             return JSONResponse(NOT_FOUND, status_code=404)
-        try:
-            name = library.trash(path, trash_dir)
-        except OSError as e:
-            return JSONResponse({"error": f"Não consegui mover para o Lixo: {e}"}, status_code=500)
-        catalog.invalidate()  # as recomendações dependem dos livros descarregados
+        my.remove_file(path.name)
+        name = None
+        if not profiles.owners(path.name):  # só vai para o Lixo quando nenhum outro perfil o tem
+            try:
+                name = library.trash(path, trash_dir)
+            except OSError as e:
+                my.add_file(path.name)
+                return JSONResponse({"error": f"Não consegui mover para o Lixo: {e}"}, status_code=500)
+        catalog(request).invalidate()  # as recomendações dependem dos livros descarregados
         return {"ok": True, "trashed": name}
 
     @app.get("/api/likes")
-    def likes_list():
-        return my.likes()
+    def likes_list(request: Request):
+        return mine(request).likes()
 
     @app.get("/api/likes/{book_id}")
-    def like_status(book_id: str):
+    def like_status(book_id: str, request: Request):
         clean, errors = rules.validate({"bookId": book_id}, ["bookId"])
-        return invalid(errors) if errors else {"liked": my.is_liked(clean["bookId"])}
+        return invalid(errors) if errors else {"liked": mine(request).is_liked(clean["bookId"])}
 
     @app.post("/api/likes")
     async def like_set(request: Request):
@@ -268,18 +339,18 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
             except ZLibError as e:
                 return JSONResponse({"error": f"A Z-Library não respondeu: {e}"}, status_code=502)
             c = card(d)
-            my.set_like({k: c[k] for k in ("id", "hash", "title", "author", "language", "cover", "extension")}, True)
+            mine(request).set_like({k: c[k] for k in ("id", "hash", "title", "author", "language", "cover", "extension")}, True)
         else:
-            my.set_like({"id": clean["bookId"]}, False)
-        catalog.invalidate()
+            mine(request).set_like({"id": clean["bookId"]}, False)
+        catalog(request).invalidate()
         return {"liked": liked}
 
     @app.get("/api/kobo/books")
-    def kobo_books():
-        return my.kobo()
+    def kobo_books(request: Request):
+        return mine(request).kobo()
 
     @app.post("/api/kobo/sync")
-    async def kobo_sync():
+    async def kobo_sync(request: Request):
         v = kobo_usb.detect(volumes)
         if not v:
             return JSONResponse({"error": "Liga o Kobo por cabo para sincronizar."}, status_code=409)
@@ -290,19 +361,19 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
         # Cada livro do Kobo ligado à Z-Library (capa, id para o coração); sem sessão ou sem resultado fica só o título.
         def resolve_all():
             with ThreadPoolExecutor(8) as pool:
-                return list(pool.map(lambda b: catalog.resolve(b, []), books))
+                return list(pool.map(lambda b: catalog(request).resolve(b, []), books))
 
         found = await run_in_threadpool(resolve_all)
         for b, c in zip(books, found):
             if c:
                 b.update({k: c[k] for k in ("id", "hash", "cover", "extension")})
-        snapshot = my.save_kobo(books)
-        catalog.invalidate()
+        snapshot = mine(request).save_kobo(books)
+        catalog(request).invalidate()
         return snapshot
 
     @app.get("/api/settings")
-    def settings_get():
-        return {"searchFilters": my.filters()}
+    def settings_get(request: Request):
+        return {"searchFilters": mine(request).filters()}
 
     @app.post("/api/settings")
     async def settings_set(request: Request):
@@ -310,8 +381,8 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
         clean, errors = rules.validate(filters, ["language", "extension", "yearFrom", "yearTo"])
         if errors:
             return invalid(errors)
-        saved = my.save_filters({k: "" if v is None else str(v) for k, v in clean.items()})
-        catalog.invalidate()  # a língua do filtro decide que edição aparece nas filas
+        saved = mine(request).save_filters({k: "" if v is None else str(v) for k, v in clean.items()})
+        catalog(request).invalidate()  # a língua do filtro decide que edição aparece nas filas
         return {"searchFilters": saved}
 
     @app.get("/api/gemini")
@@ -324,13 +395,15 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
         if errors:
             return invalid(errors)
         store.set_gemini(clean["geminiKey"])
-        catalog.invalidate()
+        for c in catalogs.values():
+            c.invalidate()
         return {"configured": True}
 
     @app.post("/api/gemini/clear")
     def gemini_clear():
         store.set_gemini(None)
-        catalog.invalidate()
+        for c in catalogs.values():
+            c.invalidate()
         return {"configured": False}
 
     @app.post("/api/kobo/usb")
@@ -376,9 +449,9 @@ def create_app(guard=vpn.require, zlib: ZLib | None = None, cover_cache: Path = 
         return {"ok": True, "message": message}
 
     @app.get("/api/home")
-    def home():
+    def home(request: Request):
         try:
-            return catalog.home()
+            return catalog(request).home()
         except Exception as e:  # Z-Library em baixo ou domínio mudou: mensagem clara em vez de 500
             return JSONResponse({"error": f"A Z-Library não respondeu: {e}"}, status_code=502)
 
@@ -410,6 +483,7 @@ def mount_web(app: FastAPI) -> FastAPI:
 
 def build() -> FastAPI:
     """Fábrica para o uvicorn (--factory): importar o módulo não toca no Keychain."""
+    legacy.migrate()  # dados do tempo em que a app se chamava zlib-web
     return mount_web(create_app())
 
 

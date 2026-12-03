@@ -4,14 +4,14 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from zlib_web import rules
-from zlib_web.api import ZLibError
-from zlib_web.server import create_app
-from zlib_web.session import MemoryStore
+from booklix import rules
+from booklix.api import ZLibError
+from booklix.server import create_app
+from booklix.session import MemoryStore
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = json.loads((ROOT / "shared" / "cases.json").read_text())
-SEARCH = json.loads((ROOT / "tests" / "fixtures" / "search.json").read_text())
+CASES = json.loads((ROOT / "shared" / "cases.json").read_text(encoding="utf-8"))
+SEARCH = json.loads((ROOT / "tests" / "fixtures" / "search.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("key,value,message", CASES)
@@ -92,7 +92,7 @@ def test_login_validates_email():
 
 
 def test_same_author_ignores_order_accents_and_coauthors():
-    from zlib_web.server import same_author
+    from booklix.server import same_author
     assert same_author("José Saramago", "Saramago, Josè")
     assert same_author("José Saramago", "José Saramago, Pilar del Río")
     assert not same_author("José Saramago", "Ricardo Reis")

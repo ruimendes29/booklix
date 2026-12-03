@@ -1,4 +1,4 @@
-# zlib-web
+# Booklix
 
 A local, VPN-only web app for browsing and downloading EPUBs from Z-Library, with a streaming-style home page, AI recommendations and one-click sending to a Kobo e-reader.
 
@@ -12,7 +12,7 @@ The server runs on your Mac (`127.0.0.1`) and refuses to make any network reques
 - **Home page in the style of a streaming app.** Featured book, "Most popular", genre rows (fantasy, sci-fi, thrillers, history…) and a "Recommended for you" row. Editions of the same book are grouped into one card.
 - **Search** as you type, with language, format and year filters. The filters are saved on the server (English + EPUB by default). Click any author name to see only that author's books.
 - **Book page** with language, format, size, publisher and synopsis. The download button gets the current edition; a dropdown next to it lists the other editions (other languages and formats).
-- **Downloads** run in the background into `~/Books/zlib/`. After downloading, the app reads `dc:language` from the EPUB and warns you if it does not match the language Z-Library reported. Downloading a book you already have reuses the file and does not use up your daily limit.
+- **Downloads** run in the background into `~/Books/Booklix/`. After downloading, the app reads `dc:language` from the EPUB and warns you if it does not match the language Z-Library reported. Downloading a book you already have reuses the file and does not use up your daily limit.
 - **Send to Kobo**
   - **USB:** if a Kobo is plugged in, the book is copied straight to it (as KEPUB if [`kepubify`](https://pgaskin.net/kepubify/) is installed), then you can eject it from the app.
   - **Browser:** without a cable, open [send.djazz.xyz](https://send.djazz.xyz) in the Kobo browser and type the 4-letter code into the app; the upload goes through the VPN.
@@ -38,19 +38,23 @@ The server runs on your Mac (`127.0.0.1`) and refuses to make any network reques
 ## Getting started
 
 ```bash
-git clone https://github.com/ruimendes29/zlib-web.git
-cd zlib-web
+git clone https://github.com/ruimendes29/booklix.git
+cd booklix
 uv sync
 (cd web && npm install && npm run build)
-uv run zlib-web          # opens http://localhost:8000
+uv run booklix          # opens http://localhost:8000
 ```
 
 Then sign in to Z-Library from the avatar menu. Your password is only sent to Z-Library; only the session tokens are stored, in the macOS Keychain. To get recommendations, add your Gemini key from the avatar menu under **Recommendations (Gemini)**.
 
+### Desktop app (Windows)
+
+`booklix-desktop` opens the app in its own window (pywebview + Edge WebView2): it rebuilds the frontend only when `web/src` changed, starts the server, and connects Surfshark if the VPN is down (it presses Quick-connect in the Surfshark app through Windows UI Automation, since Surfshark has no CLI on Windows). Closing the window stops the server and disconnects Surfshark again, but only if the app was the one that connected it. On Windows the VPN check looks at the adapter Windows picks for a public IP (WireGuard, OpenVPN, TAP, Wintun…), deleted books go to the Recycle Bin, and a Kobo is found on any drive letter.
+
 ### Development
 
 ```bash
-uv run uvicorn --factory zlib_web.server:build --host 127.0.0.1 --port 8000   # API
+uv run uvicorn --factory booklix.server:build --host 127.0.0.1 --port 8000   # API
 (cd web && npm run dev)                                                          # Vite on 127.0.0.1:5173, proxies /api
 ```
 
@@ -70,7 +74,7 @@ Browser (Vue 3 + Vuetify)  ──►  FastAPI on 127.0.0.1:8000  ──VPN check
        only talks to                    │                                               ├─►  cover CDN (proxied)
        localhost                        │                                               ├─►  send.djazz.xyz (Kobo)
                                         │                                               └─►  Gemini API (optional)
-                                        └── ~/Books/zlib, ~/.config/zlib-web, Keychain, /Volumes/KOBOeReader
+                                        └── ~/Books/Booklix, ~/.config/booklix, Keychain, /Volumes/KOBOeReader
 ```
 
 - The browser never talks to Z-Library or any other site directly. Covers are proxied too, and the proxy only accepts the Z-Library cover CDN.
@@ -84,17 +88,17 @@ Browser (Vue 3 + Vuetify)  ──►  FastAPI on 127.0.0.1:8000  ──VPN check
 
 | What | Where |
 | --- | --- |
-| Downloaded books | `~/Books/zlib/` |
-| Likes, Kobo snapshot, search filters | `~/.config/zlib-web/*.json` |
-| Cover cache | `~/.cache/zlib-web/covers/` |
-| Z-Library session tokens, Gemini key | macOS Keychain, service `zlib-web` |
+| Downloaded books | `~/Books/Booklix/` |
+| Likes, Kobo snapshot, search filters | `~/.config/booklix/*.json` |
+| Cover cache | `~/.cache/booklix/covers/` |
+| Z-Library session tokens, Gemini key | macOS Keychain, service `booklix` |
 
 **Privacy note:** recommendations send the titles and authors of your likes, Kobo books and downloads to Google, linked to the account that owns the API key. The VPN does not hide that.
 
 ## Project layout
 
 ```
-src/zlib_web/     FastAPI server, Z-Library client, VPN guard, downloads, Kobo, recommendations
+src/booklix/     FastAPI server, Z-Library client, VPN guard, downloads, Kobo, recommendations
 web/src/          Vue 3 + Vuetify frontend (views, components, router)
 shared/           Validation rules and test cases shared by backend and frontend
 tests/            Pytest suite and recorded API fixtures

@@ -1,5 +1,6 @@
-"""Livros já descarregados: os ficheiros em ~/Books/zlib, sem base de dados."""
+"""Livros já descarregados: os ficheiros em ~/Books/Booklix, sem base de dados."""
 import re
+import sys
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,14 +39,15 @@ def entry(path: Path) -> dict:
     }
 
 
-def list_books(folder: Path) -> list[dict]:
+def list_books(folder: Path, only: list[str] | None = None) -> list[dict]:
+    """Livros na pasta; com `only`, só esses nomes (a biblioteca de um perfil)."""
     if not folder.is_dir():
         return []
-    books = [p for p in folder.iterdir() if resolve(folder, p.name)]
+    books = [p for p in folder.iterdir() if resolve(folder, p.name) and (only is None or p.name in only)]
     return [entry(p) for p in sorted(books, key=lambda p: p.stat().st_mtime, reverse=True)]
 
 
-TRASH = Path.home() / ".Trash"
+TRASH = None if sys.platform == "win32" else Path.home() / ".Trash"  # None = Reciclagem do Windows
 IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif", ".webp": "image/webp"}
 
 
@@ -77,8 +79,28 @@ def cover(path: Path) -> tuple[bytes, str] | None:
         return None
 
 
-def trash(path: Path, trash_dir: Path = TRASH) -> str:
-    """Move para o Lixo do macOS (recuperável), sem escrever por cima de nada lá."""
+def recycle(path: Path) -> None:
+    """Reciclagem do Windows (recuperável), pela mesma API do Explorador."""
+    import ctypes
+    from ctypes import wintypes
+
+    class SHFILEOPSTRUCTW(ctypes.Structure):
+        _fields_ = [("hwnd", wintypes.HWND), ("wFunc", wintypes.UINT), ("pFrom", wintypes.LPCWSTR),
+                    ("pTo", wintypes.LPCWSTR), ("fFlags", ctypes.c_ushort), ("fAnyOperationsAborted", wintypes.BOOL),
+                    ("hNameMappings", ctypes.c_void_p), ("lpszProgressTitle", wintypes.LPCWSTR)]
+
+    FO_DELETE, FOF_ALLOWUNDO, FOF_NOCONFIRMATION, FOF_SILENT, FOF_NOERRORUI = 3, 0x40, 0x10, 0x4, 0x400
+    op = SHFILEOPSTRUCTW(wFunc=FO_DELETE, pFrom=str(path.resolve()) + "\0",  # lista terminada por dois \0
+                         fFlags=FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI)
+    if ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op)) != 0 or op.fAnyOperationsAborted or path.exists():
+        raise OSError("o Windows recusou mover para a Reciclagem")
+
+
+def trash(path: Path, trash_dir: Path | None = TRASH) -> str:
+    """Move para o Lixo do macOS ou a Reciclagem do Windows (recuperável), sem escrever por cima de nada lá."""
+    if trash_dir is None:
+        recycle(path)
+        return path.name
     trash_dir.mkdir(exist_ok=True)
     dest, n = trash_dir / path.name, 2
     while dest.exists():

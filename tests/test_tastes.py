@@ -4,9 +4,9 @@ import sqlite3
 import httpx
 from fastapi.testclient import TestClient
 
-from zlib_web import recommend, tastes
-from zlib_web.server import create_app
-from zlib_web.session import MemoryStore
+from booklix import recommend, tastes
+from booklix.server import create_app
+from booklix.session import MemoryStore
 
 
 def kobo_volume(tmp_path):
@@ -85,7 +85,7 @@ def test_like_and_kobo_sync_endpoints(tmp_path):
     atomic, ensaio = snap["books"]
     assert atomic["id"] == 9 and atomic["cover"].startswith("/api/cover?u=")
     assert "id" not in ensaio and ensaio["title"] == "Ensaio sobre a cegueira"  # não encontrado: só título
-    assert json.loads((tmp_path / "cfg" / "kobo_books.json").read_text())["books"][0]["title"] == "Atomic Habits"
+    assert json.loads(next((tmp_path / "cfg").glob("profiles/*/kobo_books.json")).read_text(encoding="utf-8"))["books"][0]["title"] == "Atomic Habits"
 
 
 def test_sync_without_kobo(tmp_path):

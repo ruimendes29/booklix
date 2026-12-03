@@ -1,6 +1,6 @@
 """Gostos do Rui: livros marcados com coração e os livros que estão no Kobo (último sync).
 
-Guardados em ~/.config/zlib-web/ em JSON; só títulos, autores e estado de leitura.
+Guardados em ~/.config/booklix/ em JSON; só títulos, autores e estado de leitura.
 """
 import json
 import os
@@ -9,13 +9,13 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-FOLDER = Path.home() / ".config" / "zlib-web"
+FOLDER = Path.home() / ".config" / "booklix"
 READ_STATUS = {0: "unread", 1: "reading", 2: "finished"}
 
 
 def _load(path: Path, default):
     try:
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return default
 
@@ -23,7 +23,7 @@ def _load(path: Path, default):
 def _save(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
-    with os.fdopen(fd, "w") as f:
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     os.replace(tmp, path)  # escrita atómica: um crash nunca deixa o ficheiro a meio
 
@@ -36,6 +36,22 @@ class Tastes:
         self.likes_file = folder / "likes.json"
         self.kobo_file = folder / "kobo_books.json"
         self.settings_file = folder / "settings.json"
+        self.library_file = folder / "library.json"
+
+    # --- biblioteca: nomes dos ficheiros que este perfil descarregou (os ficheiros são partilhados) ---
+
+    def library(self) -> list[str]:
+        return _load(self.library_file, [])
+
+    def set_library(self, files: list[str]) -> None:
+        _save(self.library_file, list(dict.fromkeys(files)))
+
+    def add_file(self, file: str) -> None:
+        if file not in self.library():
+            self.set_library([*self.library(), file])
+
+    def remove_file(self, file: str) -> None:
+        self.set_library([f for f in self.library() if f != file])
 
     # --- definições (filtros da pesquisa), no servidor para valerem em qualquer browser ---
 

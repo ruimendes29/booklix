@@ -107,7 +107,7 @@ def card(d: dict) -> dict:
 
 class Catalog:
     def __init__(self, zlib, workers: int = 8, library=lambda: [], recommender=None, owned=lambda: [],
-                 prefer_lang=lambda: None):
+                 prefer_lang=lambda: None, details: dict | None = None):
         """library(): livros descarregados (library.list_books); recommender(baixados, populares) → dict ou None;
         owned(): títulos que o Rui já tem noutro sítio (Kobo), para não os recomendar."""
         self.zlib = zlib
@@ -118,7 +118,7 @@ class Catalog:
         self.recommender = recommender
         self._home: tuple[float, dict] | None = None
         # shortcut: cache só em memória; reiniciar o servidor volta a pedir ~100 detalhes. Passar a disco se incomodar.
-        self._details: dict[int, dict] = {}
+        self._details: dict[int, dict] = {} if details is None else details  # partilhada entre perfis
 
     def detail(self, book: dict) -> dict | None:
         if book["id"] not in self._details:

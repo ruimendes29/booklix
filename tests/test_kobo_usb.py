@@ -1,8 +1,8 @@
 from fastapi.testclient import TestClient
 
-from zlib_web import kobo_usb
-from zlib_web.server import create_app
-from zlib_web.session import MemoryStore
+from booklix import kobo_usb
+from booklix.server import create_app
+from booklix.session import MemoryStore
 
 
 def volumes(tmp_path, kobo=True):

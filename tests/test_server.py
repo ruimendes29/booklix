@@ -1,8 +1,8 @@
 from fastapi.testclient import TestClient
 
-from zlib_web import vpn
-from zlib_web.server import create_app
-from zlib_web.session import MemoryStore
+from booklix import vpn
+from booklix.server import create_app
+from booklix.session import MemoryStore
 
 
 def no_vpn():
@@ -47,3 +47,19 @@ def test_post_requires_json():
     c = client(lambda: "utun5")
     assert c.post("/api/act", data={"a": "1"}).status_code == 415
     assert c.post("/api/act", json={"a": 1}).json() == {"done": True}
+
+
+def test_zlib_unreachable_is_a_message_not_500():
+    import httpx
+    from booklix.api import ZLib
+
+    def refuse(request):
+        raise httpx.ConnectError("EOF occurred in violation of protocol", request=request)
+
+    zlib = ZLib("z-lib.gd", guard=lambda: None, transport=httpx.MockTransport(refuse))
+    store = MemoryStore()
+    store.set("1", "key")
+    c = TestClient(create_app(lambda: "utun5", zlib=zlib, store=store), base_url="http://localhost")
+    r = c.post("/api/login", json={"email": "a@b.pt", "password": "x"})
+    assert r.status_code == 502 and "z-lib.gd" in r.json()["error"]
+    assert store.get() == ("1", "key")  # falha de rede não apaga a sessão

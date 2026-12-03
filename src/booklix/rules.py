@@ -9,7 +9,7 @@ INT = re.compile(r"^-?\d+$")
 
 
 def load(path: Path = RULES_FILE) -> dict:
-    rules = json.loads(path.read_text())
+    rules = json.loads(path.read_text(encoding="utf-8"))
     for key, r in rules.items():
         need = {"text": ["maxLength"], "email": ["maxLength"], "password": ["maxLength"],
                 "int": ["min", "max"], "enum": ["values"]}.get(r["type"])

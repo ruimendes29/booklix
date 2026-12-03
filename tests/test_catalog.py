@@ -4,14 +4,14 @@ from pathlib import Path
 import httpx
 from fastapi.testclient import TestClient
 
-from zlib_web import langs
-from zlib_web.catalog import Catalog, plain, top_category
-from zlib_web.server import create_app
-from zlib_web.session import MemoryStore
+from booklix import langs
+from booklix.catalog import Catalog, plain, top_category
+from booklix.server import create_app
+from booklix.session import MemoryStore
 
 FIX = Path(__file__).parent / "fixtures"
-POPULAR = json.loads((FIX / "most_popular.json").read_text())[:12]
-DETAIL = json.loads((FIX / "book.json").read_text())
+POPULAR = json.loads((FIX / "most_popular.json").read_text(encoding="utf-8"))[:12]
+DETAIL = json.loads((FIX / "book.json").read_text(encoding="utf-8"))
 
 
 class FakeZLib:
@@ -80,7 +80,7 @@ def test_language_variants():
 
 
 def test_group_cards_merges_editions_and_prefers_language():
-    from zlib_web.catalog import group_cards
+    from booklix.catalog import group_cards
     cards = [
         {"id": 1, "title": "Atomic Habits: Tiny Changes", "author": "Clear, James", "language": {"code": "DE"}, "extension": "epub"},
         {"id": 2, "title": "Atomic Habits", "author": "James Clear", "language": {"code": "EN"}, "extension": "pdf"},

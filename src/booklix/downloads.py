@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import epub, langs, vpn
 
-FOLDER = Path.home() / "Books" / "zlib"
+FOLDER = Path.home() / "Books" / "Booklix"
 VPN_RECHECK = 2.0  # segundos entre verificações da VPN durante o download
 
 
@@ -33,16 +33,20 @@ class Downloads:
     def __init__(self, zlib, guard=vpn.require, folder: Path = FOLDER):
         self.zlib, self.guard, self.folder = zlib, guard, folder
         self.jobs: dict[str, dict] = {}
+        self.on_done: dict[str, list] = {}  # job → funções a chamar com o ficheiro quando acabar (um por perfil)
         self.lock = threading.Lock()
 
-    def start(self, book: dict) -> str:
+    def start(self, book: dict, on_done=None) -> str:
         with self.lock:
             for job_id, j in self.jobs.items():  # o mesmo livro já a descarregar: não gasta outro download
                 if j["bookId"] == book["id"] and j["status"] in ("preparing", "downloading"):
+                    if on_done:
+                        self.on_done[job_id].append(on_done)
                     return job_id
             job_id = secrets.token_hex(8)
             self.jobs[job_id] = {"id": job_id, "bookId": book["id"], "title": html.unescape(book.get("title") or ""),
                                  "status": "preparing", "done": 0, "total": 0, "error": None}
+            self.on_done[job_id] = [on_done] if on_done else []
         threading.Thread(target=self._run, args=(job_id, book), daemon=True).start()
         return job_id
 
@@ -60,7 +64,10 @@ class Downloads:
             expected = langs.code(book.get("language"))
             result["epubLanguage"] = {"code": found.upper(), "name": langs.NAMES_PT.get(found, found)} if found else None
             result["languageMatches"] = (found == expected) if found and expected else None
-        self._update(job_id, **result)
+        with self.lock:  # tudo no mesmo lock: nenhum perfil se junta ao job entre os callbacks e o "done"
+            for cb in self.on_done.pop(job_id, []):  # quando o frontend vê o fim, o livro já está na biblioteca do perfil
+                cb(dest.name)
+            self.jobs[job_id].update(result)
 
     def _run(self, job_id: str, book: dict) -> None:
         try:
@@ -87,6 +94,11 @@ class Downloads:
             self.zlib.download(f["downloadLink"], dest, progress)
             self._finish(job_id, book, dest, reused=False)
         except vpn.VpnError as e:
-            self._update(job_id, status="error", error=f"Download cancelado: {e}")
+            self._fail(job_id, f"Download cancelado: {e}")
         except Exception as e:  # limite diário, link expirado, rede
-            self._update(job_id, status="error", error=str(e))
+            self._fail(job_id, str(e))
+
+    def _fail(self, job_id: str, error: str) -> None:
+        with self.lock:
+            self.on_done.pop(job_id, None)
+            self.jobs[job_id].update(status="error", error=error)

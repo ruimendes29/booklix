@@ -5,11 +5,11 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from zlib_web import downloads as dl
-from zlib_web import epub, vpn
-from zlib_web.downloads import Downloads, safe_name, unique
-from zlib_web.server import create_app
-from zlib_web.session import MemoryStore
+from booklix import downloads as dl
+from booklix import epub, vpn
+from booklix.downloads import Downloads, safe_name, unique
+from booklix.server import create_app
+from booklix.session import MemoryStore
 
 
 def make_epub(path: Path, lang: str | None = "en-US") -> Path:
@@ -119,7 +119,7 @@ def test_book_endpoint_and_download_needs_login(tmp_path):
 
 
 def test_other_editions_keep_only_the_same_book():
-    from zlib_web.server import other_editions, short_title
+    from booklix.server import other_editions, short_title
 
     class Z:
         def search(self, q, limit, extensions):

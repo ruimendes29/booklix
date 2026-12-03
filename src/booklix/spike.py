@@ -1,6 +1,6 @@
 """Fase 1: confirma os endpoints da eapi contra a API real e guarda respostas em tests/fixtures.
 
-Uso:  uv run zlib-spike [--domain z-library.sk] [--download]
+Uso:  uv run booklix-spike [--domain z-library.sk] [--download]
 A palavra-passe é pedida no terminal e não é guardada. As fixtures não levam dados pessoais.
 """
 import argparse

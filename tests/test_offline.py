@@ -3,8 +3,8 @@ import json
 import httpx
 import pytest
 
-from zlib_web import vpn
-from zlib_web.api import ZLib, ZLibError
+from booklix import vpn
+from booklix.api import ZLib, ZLibError
 
 ROUTE_EN0 = "   route to: default\ndestination: default\n    gateway: 192.168.178.1\n  interface: en0\n"
 ROUTE_UTUN = "   route to: default\ndestination: default\n  interface: utun5\n"
@@ -98,3 +98,12 @@ def test_login_with_server_cookies_does_not_conflict():
     assert z.logged_in
     z.clear_tokens()
     assert not z.logged_in
+
+
+def test_windows_tunnel_by_adapter():
+    wifi = "Realtek 8851BE Wireless LAN WiFi 6 PCI-E NIC"
+    assert vpn.check_windows("Surfshark WireGuard", None) == "Surfshark WireGuard"
+    assert vpn.check_windows("OpenVPN Data Channel Offload", "Wintun Userspace Tunnel")
+    for v4, v6 in ((wifi, None), ("Surfshark WireGuard", wifi), (None, None)):
+        with pytest.raises(vpn.VpnError):
+            vpn.check_windows(v4, v6)

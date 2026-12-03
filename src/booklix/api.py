@@ -5,6 +5,8 @@ book/{id}/{hash} e book/{id}/{hash}/formats. Com login (spike do Rui) funcionam 
 book/search (traz language e extension em cada livro), user/profile e book/{id}/{hash}/file.
 book/recently vem sem "books" mesmo com login. z-library.sk responde com
 uma página anti-bot (HTTP 513), por isso não serve.
+A 2026-12-03 z-lib.gd e z-library.sk deixaram de aceitar ligações TLS (timeout / EOF), com ou sem
+mudar de servidor na VPN; z-library.ec responde à mesma eapi (languages, most-popular).
 Cada pedido passa primeiro pela guarda de VPN (hook do httpx), incluindo redirects.
 """
 import os
@@ -15,7 +17,7 @@ import httpx
 
 from . import vpn
 
-DEFAULT_DOMAIN = os.environ.get("ZLIB_DOMAIN", "z-lib.gd")  # o domínio muda de vez em quando
+DEFAULT_DOMAIN = os.environ.get("ZLIB_DOMAIN", "z-library.ec")  # o domínio muda de vez em quando
 
 
 class ZLibError(RuntimeError):

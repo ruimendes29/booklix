@@ -1,16 +1,25 @@
 """Kobo ligado por cabo: aparece em /Volumes com a pasta oculta .kobo. Copiar o livro e ejetar."""
 import shutil
 import subprocess
+import sys
+import time
 import tempfile
 from pathlib import Path
 
-VOLUMES = Path("/Volumes")
+VOLUMES = None if sys.platform == "win32" else Path("/Volumes")  # None = letras de unidade do Windows
 
 
-def detect(volumes: Path = VOLUMES) -> Path | None:
+def _drives() -> list[Path]:
+    import ctypes
+    mask = ctypes.windll.kernel32.GetLogicalDrives()
+    return [Path(f"{chr(65 + i)}:/") for i in range(2, 26) if mask >> i & 1]  # sem A: nem B:
+
+
+def detect(volumes: Path | None = VOLUMES) -> Path | None:
     """Primeiro volume montado que seja um Kobo (tem .kobo/), ou None."""
     try:
-        return next((v for v in sorted(volumes.iterdir()) if (v / ".kobo").is_dir()), None)
+        candidates = _drives() if volumes is None else sorted(volumes.iterdir())
+        return next((v for v in candidates if (v / ".kobo").is_dir()), None)
     except OSError:
         return None
 
@@ -51,6 +60,18 @@ def copy(src: Path, volume: Path) -> dict:
 
 
 def eject(volume: Path) -> None:
+    if sys.platform == "win32":  # o mesmo "Ejetar" do Explorador
+        drive = str(volume)[:2]
+        cmd = ["powershell", "-NoProfile", "-Command",
+               f"(New-Object -ComObject Shell.Application).Namespace(17).ParseName('{drive}').InvokeVerb('Eject')"]
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        for _ in range(20):  # o Eject do Explorador é assíncrono
+            if not Path(volume).exists():
+                break
+            time.sleep(0.5)
+        if r.returncode != 0 or Path(volume).exists():
+            raise RuntimeError((r.stderr or "").strip() or "Não consegui ejetar o Kobo. Ejeta-o no Explorador.")
+        return
     r = subprocess.run(["diskutil", "eject", str(volume)], capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
         raise RuntimeError((r.stderr or r.stdout).strip() or "Não consegui ejetar o Kobo.")

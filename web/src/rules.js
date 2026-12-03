@@ -1,4 +1,4 @@
-// Gémeo de src/zlib_web/rules.py: mesmas regras (shared/rules.json), mesmas mensagens.
+// Gémeo de src/booklix/rules.py: mesmas regras (shared/rules.json), mesmas mensagens.
 import RULES from '../../shared/rules.json'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

@@ -5,10 +5,10 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from zlib_web import library, recommend
-from zlib_web.catalog import Catalog
-from zlib_web.server import create_app
-from zlib_web.session import MemoryStore
+from booklix import library, recommend
+from booklix.catalog import Catalog
+from booklix.server import create_app
+from booklix.session import MemoryStore
 
 
 def gemini(answer, seen=None, status=200):

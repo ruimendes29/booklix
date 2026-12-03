@@ -194,7 +194,7 @@ const sizeLabel = (bytes) => (bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)}
                 <v-alert v-else-if="job?.status === 'error'" type="error" variant="tonal" density="compact">{{ job.error }}</v-alert>
                 <template v-else-if="job?.status === 'done'">
                   <v-alert type="success" variant="tonal" density="compact" class="mb-2">
-                    {{ job.reused ? 'Já estava em' : 'Guardado em' }} <strong>~/Books/zlib/{{ job.file }}</strong> ({{ sizeLabel(job.size) }}){{ job.reused ? '; não gastou nenhum download.' : '.' }}
+                    {{ job.reused ? 'Já estava em' : 'Guardado em' }} <strong>~/Books/Booklix/{{ job.file }}</strong> ({{ sizeLabel(job.size) }}){{ job.reused ? '; não gastou nenhum download.' : '.' }}
                   </v-alert>
                   <v-alert v-if="job.languageMatches === false" type="warning" variant="tonal" density="compact">
                     O EPUB diz que está em <strong>{{ job.epubLanguage?.name }}</strong>, não em {{ detail.language?.name }}.

@@ -1,5 +1,5 @@
 [project]
-name = "zlib-web"
+name = "booklix"
 version = "0.1.0"
 description = "Local, VPN-only web app for Z-Library with a streaming-style UI and Send to Kobo"
 requires-python = ">=3.12"
@@ -7,12 +7,16 @@ dependencies = [
     "fastapi>=0.165.0",
     "httpx>=0.28",
     "keyring>=25.7.0",
+    "pywebview>=6.2",
     "uvicorn>=0.55.0",
 ]
 
 [project.scripts]
-zlib-web = "zlib_web.server:main"
-zlib-spike = "zlib_web.spike:main"
+booklix = "booklix.server:main"
+booklix-spike = "booklix.spike:main"
+
+[project.gui-scripts]
+booklix-desktop = "booklix.desktop:main"
 
 [dependency-groups]
 dev = [

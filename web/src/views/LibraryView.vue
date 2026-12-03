@@ -92,11 +92,14 @@ async function confirmDelete() {
   busy.value = true
   deleteError.value = null
   try {
+    let kept = 0 // livros que outro perfil ainda tem: saem só desta biblioteca, o ficheiro fica
     for (const b of toDelete.value) {
-      await api('library/delete', { body: { file: b.file } })
+      kept += (await api('library/delete', { body: { file: b.file } })).trashed ? 0 : 1
       books.value = books.value.filter((x) => x.file !== b.file)
     }
-    notice.value = toDelete.value.length === 1 ? `«${toDelete.value[0].title}» foi para o Lixo.` : `${toDelete.value.length} livros foram para o Lixo.`
+    const n = toDelete.value.length
+    notice.value = (n === 1 ? `«${toDelete.value[0].title}» foi apagado.` : `${n} livros foram apagados.`)
+      + (kept ? ` ${kept === n ? '' : `${kept} de ${n}: `}ficam guardados para outro perfil que também os tem.` : '')
     toDelete.value = null
     selected.value = []
     homeVersion.value++
@@ -139,7 +142,7 @@ onDeactivated(() => pollUsb(false))
       <v-tab value="kobo" prepend-icon="mdi-book-open-page-variant">No Kobo</v-tab>
     </v-tabs>
 
-    <p v-if="tab === 'descarregados'" class="text-medium-emphasis mb-2">Na pasta <strong>~/Books/zlib</strong>, do mais recente para o mais antigo.</p>
+    <p v-if="tab === 'descarregados'" class="text-medium-emphasis mb-2">Na pasta <strong>~/Books/Booklix</strong>, do mais recente para o mais antigo.</p>
     <p v-else-if="tab === 'gostos'" class="text-medium-emphasis mb-2">Os livros com coração. São o sinal mais forte para as recomendações.</p>
     <div v-else class="sync mb-2">
       <div class="text-medium-emphasis">
@@ -201,7 +204,7 @@ onDeactivated(() => pollUsb(false))
           <ul class="delete-list">
             <li v-for="b in toDelete" :key="b.file"><strong>{{ b.title }}</strong></li>
           </ul>
-          <p class="text-medium-emphasis mt-2">Os ficheiros vão para o Lixo do macOS; podes recuperá-los de lá enquanto não o esvaziares.</p>
+          <p class="text-medium-emphasis mt-2">Saem da tua biblioteca. Se nenhum outro perfil os tiver, os ficheiros vão para o Lixo do macOS; podes recuperá-los de lá enquanto não o esvaziares.</p>
           <v-alert v-if="deleteError" type="error" variant="tonal" density="compact" class="mt-3" role="alert">{{ deleteError }}</v-alert>
         </v-card-text>
         <v-card-actions class="justify-end ga-2 px-4 pb-4">

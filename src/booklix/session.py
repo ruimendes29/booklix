@@ -1,7 +1,7 @@
 """Tokens da Z-Library no Keychain do macOS. A palavra-passe nunca é guardada."""
 import keyring
 
-SERVICE = "zlib-web"
+SERVICE = "booklix"
 
 
 class KeychainStore:

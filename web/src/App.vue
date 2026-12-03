@@ -5,10 +5,12 @@ import BookDialog from './components/BookDialog.vue'
 import GeminiDialog from './components/GeminiDialog.vue'
 import KoboDialog from './components/KoboDialog.vue'
 import LoginDialog from './components/LoginDialog.vue'
+import ProfilePicker from './components/ProfilePicker.vue'
 import SearchBar from './components/SearchBar.vue'
 import VpnGate from './components/VpnGate.vue'
 import { canGoBack } from './router'
-import { api, refreshSession, session, vpn } from './api'
+import { api, currentProfile, homeVersion, loadProfiles, profile, refreshSession, selectProfile, session, vpn } from './api'
+import { avatar } from './lib/avatars'
 
 const route = useRoute()
 const router = useRouter()
@@ -55,8 +57,17 @@ const selected = computed({
   },
 })
 
-onMounted(refreshSession)
-watch(() => vpn.ok, (ok) => ok && refreshSession())
+const me = computed(currentProfile)
+const look = computed(() => avatar(me.value?.avatar))
+const start = () => Promise.all([refreshSession(), loadProfiles().catch(() => {})])
+onMounted(start)
+watch(() => vpn.ok, (ok) => ok && start())
+watch(() => profile.id, () => homeVersion.value++) // outro perfil: outras recomendações
+
+function switchProfile() {
+  selectProfile(null)
+  router.push({ name: 'home' })
+}
 
 async function logout() {
   Object.assign(session, await api('logout', { body: {} }))
@@ -68,7 +79,10 @@ async function logout() {
     <v-app-bar flat color="background" height="64">
       <!-- Todos os elementos com 40 px de altura, o mesmo raio e o mesmo espaço entre eles. -->
       <div class="header">
-        <router-link :to="{ name: 'home' }" class="logo" aria-label="Ir para o início">zlib</router-link>
+        <router-link :to="{ name: 'home' }" class="logo h-item" aria-label="Booklix: ir para o início">
+          <img src="/booklix.png" alt="" width="40" height="40" />
+          <span class="collapsible">Booklix</span>
+        </router-link>
         <SearchBar v-if="vpn.ok" v-model="query" class="search" />
         <span class="grow" />
         <v-chip
@@ -93,13 +107,22 @@ async function logout() {
         <!-- Avatar sempre no extremo direito, mesmo tamanho com ou sem sessão. -->
         <v-menu location="bottom end">
           <template #activator="{ props }">
-            <v-btn v-bind="props" class="h-item avatar-btn" variant="text" :aria-label="session.loggedIn ? 'Conta Z-Library' : 'Conta (sem sessão)'">
-              <v-avatar :color="session.loggedIn ? 'primary' : 'surface-variant'" size="40">
-                <v-icon :icon="session.loggedIn ? 'mdi-account' : 'mdi-account-outline'" />
+            <v-btn v-bind="props" class="h-item avatar-btn" variant="text" :aria-label="me ? `Perfil ${me.name}` : 'Conta'">
+              <v-avatar :color="me ? look.color : 'surface-variant'" size="40">
+                <v-icon :icon="me ? look.icon : 'mdi-account-outline'" color="white" />
               </v-avatar>
             </v-btn>
           </template>
           <v-list density="compact" min-width="240">
+            <template v-if="me">
+              <v-list-item :title="me.name" subtitle="Perfil atual">
+                <template #prepend>
+                  <v-avatar :color="look.color" size="32" class="mr-3"><v-icon :icon="look.icon" size="20" color="white" /></v-avatar>
+                </template>
+              </v-list-item>
+              <v-list-item prepend-icon="mdi-account-switch" title="Mudar de perfil" @click="switchProfile" />
+              <v-divider />
+            </template>
             <v-list-item
               v-if="session.loggedIn"
               title="Sessão Z-Library"
@@ -124,8 +147,10 @@ async function logout() {
         <span class="text-medium-emphasis">{{ route.meta.title }}</span>
       </div>
       <VpnGate>
-        <router-view v-slot="{ Component }">
-          <keep-alive>
+        <ProfilePicker v-if="!me" />
+        <!-- :key pelo perfil: trocar de perfil deita fora as páginas em cache (outra biblioteca, outros gostos). -->
+        <router-view v-else v-slot="{ Component }">
+          <keep-alive :key="me.id">
             <component :is="Component" @open="selected = $event" @send="toKobo = $event" />
           </keep-alive>
         </router-view>
@@ -147,11 +172,18 @@ async function logout() {
   padding: 0 16px;
 }
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   text-decoration: none;
   border-radius: var(--radius);
   font-weight: 900;
   font-size: 1.25rem;
   color: rgb(var(--v-theme-primary));
+}
+.logo img {
+  display: block;
+  border-radius: var(--radius);
 }
 .search {
   flex: 0 1 420px;
